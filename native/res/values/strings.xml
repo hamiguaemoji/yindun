@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">隐盾</string>
+    <string name="slogan">纯本地 · 不联网 · AES-256</string>
+    <string name="version_label">V1.3.0</string>
+    <string name="btn_start">进入</string>
+</resources>
