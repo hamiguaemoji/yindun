@@ -198,12 +198,12 @@
     <div class="logo"></div>
     <h1>隐盾</h1>
     <div class="slogan">随身密码保险库<br><b>不联网、不上传</b>，数据只留在你自己的设备里</div>
-    <div class="ver">V1.2.0 · Build 4</div>
+    <div class="ver">V1.3.0 · Build 6</div>
     <div class="btns">
       <a class="btn" href="#download">免费下载 ↓</a>
       <a class="btn ghost" href="#feature">先看看它能做什么</a>
     </div>
-    <div class="hint">安卓 7.0 及以上 · 8.5 MB · 无广告无内购<br>点上面的按钮可以先挑下载方式</div>
+    <div class="hint">安卓 7.0 及以上 · 仅 158 KB · 无广告无内购<br>点上面的按钮可以先挑下载方式</div>
   </div>
 
   <div>
@@ -292,7 +292,7 @@
       <div class="phone">
         <div class="screen">
           <div class="ph-top">
-            <div class="ph-title">设置<span>V1.2.0</span></div>
+            <div class="ph-title">设置<span>V1.3.0</span></div>
           </div>
           <div class="ph-sec">安全</div>
           <div class="ph-group">
@@ -354,8 +354,8 @@
 
   <div class="item" style="margin-top:16px">
     <dl class="kv">
-      <dt>最新版本</dt><dd>V1.2.0（Build 4）</dd>
-      <dt>安装包大小</dt><dd>8.51 MB</dd>
+      <dt>最新版本</dt><dd>V1.3.0（Build 6）</dd>
+      <dt>安装包大小</dt><dd>158 KB</dd>
       <dt>系统要求</dt><dd>Android 7.0（API 24）及以上</dd>
       <dt>价格</dt><dd>免费 · 无广告 · 无内购</dd>
       <dt>首次发布</dt><dd>V1.0.0 · 2026 年 11 月</dd>
@@ -366,7 +366,7 @@
   <div class="btns" style="margin-top:14px">
     <a class="btn" href="https://www.pgyer.com/yindun-android">蒲公英分发（推荐）</a>
     <a class="btn ghost" href="https://1855164559.share.123pan.cn/123pan/v3HCvd-nYO1">123 云盘（备用）</a>
-    <a class="btn ghost" href="https://github.com/hamiguaemoji/yindun/releases/tag/v1.2.0">GitHub 下载</a>
+    <a class="btn ghost" href="https://github.com/hamiguaemoji/yindun/releases/tag/v1.3.0">GitHub 下载</a>
   </div>
   <p class="hint">安装时若提示「未知来源应用」，允许即可；装好后应用不需要联网权限。</p>
 </section>
@@ -392,6 +392,19 @@
   <h2>每个版本改了什么</h2>
   <p class="sec-sub">只写实际改动，不写「若干优化」。</p>
   <div style="margin-top:16px">
+    <div class="log-item">
+      <b>V1.3.0</b><time>2026 年 12 月</time>
+      <ul>
+        <li>内核重写：脱离第三方打包壳，改为纯 Java 原生实现</li>
+        <li>安装包从 8.51 MB 降到 158 KB，装完占用大幅减少</li>
+        <li>界面逐屏还原，操作路径与上一版一致</li>
+        <li>新增「安全体检」：查出重复密码、弱密码、未开二步验证的账号给分数</li>
+        <li>新增列表长按直接复制密码，不用点进详情</li>
+        <li>编辑页实时显示 TOTP 验证码，每 30 秒刷新</li>
+        <li>保留 8 种 CSV 导出、8 种第三方导入、三种解锁方式、中文拼音搜索、自动锁、自定义主题</li>
+        <li>权限与加密方式不变：无网络权限、PBKDF2 25 万次、AES-256-GCM</li>
+      </ul>
+    </div>
     <div class="log-item">
       <b>V1.2.0</b><time>2026 年 11 月</time>
       <ul>
