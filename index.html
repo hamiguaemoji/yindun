@@ -1,479 +1,461 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>隐盾 · 纯本地加密密码管理器</title>
-<link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAD8DASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAgUBBAYDAP/EADYQAAEDAwIDBQcACwAAAAAAAAECAwQABRESIQYTMRQiQWGBMlFSYnGRoQcVIyZCY3WCssHC/8QAGAEAAwEBAAAAAAAAAAAAAAAAAAECBQP/xAAjEQACAgEDAwUAAAAAAAAAAAAAAQIRIQMSMRMiUUFCYYGx/9oADAMBAAIRAxEAPwDCnpQ4AqSdqltDjqtLSFrV8KElR+wrSMsA4rmoU6a4cua2+bIZTBj+LsxYZT9jufQUSnLLakktoN6lge0sFuMk/T2l/gU68kdRe3JnlHFcyaelNju41R3jZpZ6syCVx1H5VjdP0II86rTeG7xGb5ohLkMeD0Uh5B9U5pUC1Fw8CZR3oF4xXnCULKVpUlQ6hQwR6UCjtSLHGdqfWSS/E4cvj0R5xh4KjpDjailQBUcjIrO5p5bT+6l+P8yN/mapEamV9r9Ej7q33C4+4t1z4nFFR+5phEtDsiEJciREgw1EpQ9Lc0BZHUJGCVegpUo90464ph+kLULxFCc9iEJjsmPZ5egZx/dqz50gk3aiitdrNItzDUgrjyYTp0tyoznMbUr4SeoPkcVQiyX4bmuHIejr+JpZQfxTbhnWOHuJi8T2HsyOvTn8wcvHzY1elIgc0n5HFt3F+g843fcfk2h99xTjztsYU4tRypZ725Piaz+cpp3xmcKsf9KY/wCqQA92h8hprsQ41bU8sau0WLiCIndzkNyUj3hteVfg59KzxVtVqz3Jy1XJiYykLLZwptXRaSMKSfIgkU0E1awVqb3pxSeB7Q06oqLsx9xvVvoQlKU4HuBUSaG/WxuMlE+2KL1okn9i54tHxaX7lDp5jeoRfGf1bEiTrPCnCKFJaW6pxJAUrUR3SB1o+CW91NKznNcU7wHaAhRDbM19p1A2ClEJUlR95wSM0hzgbdabXK9ol2sQItshwI/OD6gypaipQSUjdRONj4VYscdq2xk367IHZWlZiMK6y3h0AHwJO5PlijlgnsjlHDjs8q8xoX8cGDHjL8lhOpQ9CrFZ/PdqJUl6ZLelSVlx95ZccWfFROSaHPdqG7Z0jHbFIaFVApVCV+dCVDPWqGMbTeJVpccMcocYeGl6O8nW08PcpP8AvqKZFNguo1RpKrNJPViVlxgn5XBun6KFZlShQEiiyHC3awzQF/h+zDLeq+Th01JLUVB+ntOfgUiu9zmXeWZNweLruNKQBpShI6JSkbJHkKqrxmhOw2pN2VGCWeWR40eNqDNFq2pIs//Z">
-<meta name="description" content="隐盾是一款纯本地密码管理器：不联网、不上传、无后门、无备用钥匙。三种解锁方式，PBKDF2 25 万次 + AES-256-GCM，支持 TOTP 与加密备份。">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隐盾 · 纯本地密码保险库</title>
+<meta name="description" content="隐盾是一个不用联网的安卓密码管理器。没有网络权限，数据只存在你自己的手机里。">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  :root{
-    --bg:#0b0f15;--bg2:#0f151d;--card:#151c26;--line:#232c39;--tx:#e8eef6;--dim:#8c99aa;
-    --ac:#3b82f6;--ac2:#60a5fa;--ok:#4ade80;--warn:#d9c88f;
-  }
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--tx);font:16px/1.78 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;
-       padding:0 18px 60px;max-width:860px;margin:0 auto;overflow-x:hidden}
-  a{color:var(--ac2);text-decoration:none}
+:root{
+  --bg:#FBFBF8;
+  --card:#FFFFFF;
+  --ink:#1E2320;
+  --ink-2:#5C635D;
+  --ink-3:#8B928C;
+  --line:rgba(30,35,32,.07);
+  --r-lg:26px;
+  --r-md:20px;
+  --r-sm:14px;
+  --mint:#DCEFE4;      --mint-ink:#2C6B4A;
+  --peach:#FBE3D0;     --peach-ink:#8A5524;
+  --pink:#F9DCE3;      --pink-ink:#8A3B52;
+  --lilac:#E6DEF6;     --lilac-ink:#514083;
+  --sky:#DAE9F8;       --sky-ink:#2A5580;
+  --butter:#FBF0CC;    --butter-ink:#7A5F13;
+  --shadow:0 1px 2px rgba(30,35,32,.03), 0 10px 30px rgba(30,35,32,.045);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 
-  /* ===== 顶栏 + 目录抽屉 ===== */
-  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-          gap:10px;padding:10px 0;background:rgba(11,15,21,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .menu-btn{background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:13.5px;
-            padding:8px 12px;border-radius:10px;font-family:inherit}
-  .topbar-title{font-size:13.5px;color:var(--dim);flex:1;text-align:center}
-  .topbar-dl{font-size:13.5px;color:#fff;background:var(--ac);padding:8px 14px;border-radius:10px;font-weight:600;flex:0 0 auto}
-  .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s;z-index:30}
-  .drawer-mask.on{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;left:0;bottom:0;width:236px;background:#0f1620;border-right:1px solid var(--line);
-          transform:translateX(-100%);transition:transform .24s ease;z-index:31;padding:16px 12px;overflow-y:auto}
-  .drawer.on{transform:translateX(0)}
-  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px;
-               font-size:15px;font-weight:700;border-bottom:1px solid var(--line);margin-bottom:8px}
-  .drawer-close{background:none;border:none;color:var(--dim);font-size:22px;line-height:1;font-family:inherit}
-  .drawer a{display:block;color:var(--tx);font-size:14px;padding:11px 8px;border-radius:9px}
-  .drawer a:active{background:rgba(255,255,255,.06)}
+/* ---------- 悬浮胶囊导航 ---------- */
+.nav{
+  position:sticky;top:14px;z-index:40;margin:14px auto 0;max-width:920px;
+  display:flex;align-items:center;gap:6px;padding:7px 9px;
+  background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
+}
+.nav .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 8px 0 6px;white-space:nowrap}
+.nav .dot{width:22px;height:22px;border-radius:8px;background:linear-gradient(140deg,#9ED8B8,#7FC6E8);}
+.nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav .links::-webkit-scrollbar{display:none}
+.nav .links a{
+  font-size:13.5px;color:var(--ink-2);padding:7px 12px;border-radius:999px;white-space:nowrap;
+  transition:background .2s,color .2s;
+}
+.nav .links a:hover{background:#F1F3EE;color:var(--ink)}
+.nav .dl{
+  font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:999px;
+  background:var(--ink);color:#fff;white-space:nowrap;
+}
 
-  /* ===== 首屏 ===== */
-  .hero{display:grid;grid-template-columns:1fr;gap:30px;padding:36px 0 6px;align-items:center}
-  .hero-txt{text-align:center}
-  .logo{width:84px;height:84px;margin:0 auto 16px;border-radius:22px;overflow:hidden;
-        background-image:url(data:image/jpeg;base64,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);background-size:cover;background-position:center;
-        box-shadow:0 16px 38px rgba(0,0,0,.45);border:1px solid #24374f}
-  h1{font-size:31px;letter-spacing:.5px}
-  .slogan{color:var(--dim);font-size:15px;margin-top:10px;line-height:1.75}
-  .slogan b{color:var(--tx);font-weight:600}
-  .ver{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--ac2);
-       border:1px solid rgba(96,165,250,.35);background:rgba(59,130,246,.1);padding:4px 11px;border-radius:20px}
-  .btns{margin:22px 0 8px;display:flex;flex-direction:column;gap:11px;max-width:340px;margin-left:auto;margin-right:auto}
-  .btn{display:block;text-align:center;padding:15px;border-radius:14px;font-size:16.5px;
-       font-weight:600;background:var(--ac);color:#fff;border:1px solid transparent}
-  .btn:active{opacity:.85}
-  .btn.ghost{background:transparent;color:var(--tx);border-color:var(--line)}
-  .hint{text-align:center;color:var(--dim);font-size:12.5px;margin-top:12px;line-height:1.8}
+/* ---------- 首屏 ---------- */
+.hero{padding:54px 0 26px;text-align:center}
+.hero .badge{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mint-ink);
+  background:var(--mint);padding:6px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{font-size:44px;line-height:1.15;margin:0 0 14px;letter-spacing:-1px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--ink-3);font-weight:600}
+.hero p{font-size:16.5px;color:var(--ink-2);max-width:560px;margin:0 auto 26px}
+.hero .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;
+  padding:14px 26px;border-radius:999px;transition:transform .16s,box-shadow .16s;
+}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(30,35,32,.16)}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero .meta{margin-top:18px;font-size:12.5px;color:var(--ink-3)}
 
-  /* ===== 手机模型 ===== */
-  .phones{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  .phone{width:236px;border-radius:32px;background:#1b222d;padding:8px;
-         box-shadow:0 24px 56px rgba(0,0,0,.55),0 0 0 1px #2b3543 inset}
-  .screen{background:#f5f6f8;border-radius:24px;overflow:hidden;height:400px;display:flex;flex-direction:column}
-  .ph-top{background:#fff;padding:10px 12px 8px;border-bottom:1px solid #ececf0}
-  .ph-title{font-size:12.5px;font-weight:700;color:#1c1c1e;display:flex;justify-content:space-between;align-items:center}
-  .ph-title span{font-size:9.5px;color:#8e8e93;font-weight:400}
-  .ph-search{margin-top:8px;background:#f2f2f7;border-radius:8px;padding:6px 8px;font-size:10px;color:#a1a1a6}
-  .ph-list{flex:1;padding:8px 9px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
-  .ph-card{background:#fff;border-radius:10px;padding:8px 9px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-  .ph-row{display:flex;align-items:center;gap:7px}
-  .ph-ico{width:21px;height:21px;border-radius:6px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);
-          color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .ph-name{font-size:10.5px;font-weight:600;color:#1c1c1e;line-height:1.3}
-  .ph-acc{font-size:9px;color:#8e8e93}
-  .ph-pwd{margin-top:6px;display:flex;justify-content:space-between;align-items:center;
-          font-size:9px;color:#8e8e93;border-top:1px solid #f2f2f7;padding-top:5px}
-  .ph-chip{font-size:8.5px;background:#eef2ff;color:#3b6fd4;border-radius:5px;padding:2px 5px}
-  .ph-fab{margin:0 9px 9px auto;width:30px;height:30px;border-radius:50%;
-          background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
-  /* 设置页模型 */
-  .ph-sec{padding:9px 10px;font-size:9.5px;color:#8e8e93}
-  .ph-item{background:#fff;border-radius:10px;padding:10px 11px;margin-bottom:7px;
-           display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#1c1c1e}
-  .ph-item s{text-decoration:none;color:#c7c7cc;font-size:13px}
-  .ph-group{margin:0 9px 9px;background:#fff;border-radius:12px;overflow:hidden}
-  .ph-group .ph-item{margin:0;border-radius:0;border-bottom:1px solid #f2f2f7}
-  .ph-group .ph-item:last-child{border-bottom:none}
-  .phone-cap{text-align:center;color:var(--dim);font-size:11.5px;margin-top:9px}
+/* ---------- 通用 section ---------- */
+.sec{padding:44px 0 8px;scroll-margin-top:96px}
+.sec-head{margin-bottom:22px}
+.chip{
+  display:inline-block;font-size:12px;letter-spacing:.04em;color:var(--ink-2);
+  background:#F2F4EF;padding:5px 12px;border-radius:999px;margin-bottom:12px;
+}
+.sec h2{font-size:27px;line-height:1.3;margin:0 0 8px;letter-spacing:-.6px;font-weight:800}
+.sec .sub{color:var(--ink-2);font-size:15px;margin:0}
 
-  /* ===== 区块标题 ===== */
-  .sec{margin-top:52px;scroll-margin-top:72px}
-  .sec-tag{display:inline-block;font-size:11.5px;color:var(--ac2);background:rgba(59,130,246,.1);
-           border:1px solid rgba(96,165,250,.25);padding:2px 9px;border-radius:20px;margin-bottom:10px;letter-spacing:.5px}
-  h2{font-size:22px;letter-spacing:.3px;line-height:1.45}
-  .sec-sub{color:var(--dim);font-size:14px;margin-top:8px}
-  p{font-size:14.5px;color:var(--dim);line-height:1.85}
-  .lead{font-size:15px;color:var(--tx);line-height:1.9;margin-top:14px}
+/* ---------- 卡片网格 ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
+.tint-mint{background:var(--mint);border-color:transparent;box-shadow:none}
+.tint-peach{background:var(--peach);border-color:transparent;box-shadow:none}
+.tint-pink{background:var(--pink);border-color:transparent;box-shadow:none}
+.tint-lilac{background:var(--lilac);border-color:transparent;box-shadow:none}
+.tint-sky{background:var(--sky);border-color:transparent;box-shadow:none}
+.tint-butter{background:var(--butter);border-color:transparent;box-shadow:none}
+.card .ico{font-size:22px;line-height:1;margin-bottom:12px;display:block}
+.card h3{font-size:16px;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
+.card p{margin:0;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
+.tint-mint h3,.tint-mint p{color:var(--mint-ink)}
+.tint-mint p{opacity:.86}
+.tint-peach h3,.tint-peach p{color:var(--peach-ink)}
+.tint-peach p{opacity:.86}
+.tint-pink h3,.tint-pink p{color:var(--pink-ink)}
+.tint-pink p{opacity:.86}
+.tint-lilac h3,.tint-lilac p{color:var(--lilac-ink)}
+.tint-lilac p{opacity:.86}
+.tint-sky h3,.tint-sky p{color:var(--sky-ink)}
+.tint-sky p{opacity:.86}
+.tint-butter h3,.tint-butter p{color:var(--butter-ink)}
+.tint-butter p{opacity:.86}
 
-  /* ===== 卡片 ===== */
-  .grid{display:grid;gap:10px;margin-top:16px}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .item b{display:block;font-size:15px;margin-bottom:5px;color:var(--tx)}
-  .item span{color:var(--dim);font-size:13.5px;line-height:1.7;display:block}
-  .item .ico{font-size:19px;display:block;margin-bottom:8px}
-  .num{display:block;font-size:12px;color:var(--ac2);margin-bottom:6px;letter-spacing:1px}
+/* ---------- 预览：软表格 ---------- */
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.phone{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:16px;box-shadow:var(--shadow);
+}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.phone .bar b{font-size:15px}
+.phone .bar span{font-size:11.5px;color:var(--ink-3)}
+.row{
+  display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:var(--r-sm);
+  margin-bottom:8px;font-size:13.5px;
+}
+.row .ava{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.6)}
+.row .nm{font-weight:600;font-size:13.5px}
+.row .sub2{font-size:11.5px;color:var(--ink-3)}
+.rows{display:grid;grid-template-columns:1fr;gap:0}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.55);margin-left:auto;color:inherit}
 
-  /* ===== 数据条 ===== */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
-         background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
-  .stats b{display:block;font-size:19px;color:var(--ac2);line-height:1.3}
-  .stats span{font-size:11.5px;color:var(--dim)}
+/* ---------- 编号列表（功能） ---------- */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feat .item{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.feat .n{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
+.feat h4{font-size:15px;margin:6px 0 5px;font-weight:700}
+.feat p{margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.6}
 
-  /* ===== 三步流程 ===== */
-  .flow{display:grid;gap:10px;margin-top:16px;counter-reset:f}
-  .flow div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
-            padding:14px 16px 14px 50px}
-  .flow div::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:13px;
-    width:23px;height:23px;border-radius:50%;background:rgba(59,130,246,.16);color:var(--ac2);
-    font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .flow b{display:block;font-size:14.5px;margin-bottom:3px}
-  .flow span{font-size:13px;color:var(--dim);display:block}
+/* ---------- 加密三步 ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.step{border-radius:var(--r-md);padding:20px}
+.step .k{font-size:12px;font-weight:700;opacity:.7;margin-bottom:8px;display:block}
+.step h4{margin:0 0 6px;font-size:15px}
+.step p{margin:0;font-size:13.4px;opacity:.86;line-height:1.6}
+.note{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;
+  font-size:13.4px;color:var(--ink-2);box-shadow:var(--shadow);
+}
+.note b{color:var(--ink)}
 
-  /* ===== 步骤 ===== */
-  .steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px 15px 52px;position:relative}
-  .step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;
-    width:24px;height:24px;border-radius:50%;background:rgba(59,130,246,.16);color:var(--ac2);
-    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .step b{display:block;font-size:14.5px;margin-bottom:4px}
-  .step span{color:var(--dim);font-size:13px;line-height:1.75;display:block}
+/* ---------- 下载 ---------- */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.dl-card{
+  display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r-md);
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .16s;
+}
+.dl-card:active{transform:scale(.98)}
+.dl-card .t{font-size:15px;font-weight:700}
+.dl-card .d{font-size:12.5px;color:var(--ink-3)}
+.dl-card .arw{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px}
+.spec dt{font-size:11.5px;color:var(--ink-3);margin-bottom:3px}
+.spec dd{margin:0;font-size:14px;font-weight:600}
 
-  /* ===== 信息表 ===== */
-  .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}
-  .kv dt{color:var(--dim);font-size:13.5px;white-space:nowrap}
-  .kv dd{color:var(--tx)}
+/* ---------- 手册 ---------- */
+.guide{display:grid;gap:10px}
+.g-item{display:grid;grid-template-columns:34px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px;box-shadow:var(--shadow)}
+.g-item .num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.g-item h4{margin:0 0 4px;font-size:15px}
+.g-item p{margin:0;font-size:13.6px;color:var(--ink-2)}
 
-  /* ===== 日志 ===== */
-  .log-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:9px}
-  .log-item b{font-size:14.5px;display:block}
-  .log-item time{font-size:11.5px;color:var(--dim);display:block;margin:3px 0 8px}
-  .log-item ul{margin:0;padding-left:17px}
-  .log-item li{font-size:13.2px;color:var(--dim);line-height:1.8}
+/* ---------- 更新日志 ---------- */
+.log-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;margin-bottom:12px;box-shadow:var(--shadow)}
+.log-item .head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.log-item b{font-size:17px;letter-spacing:-.2px}
+.log-item time{font-size:12.5px;color:var(--ink-3)}
+.log-item ul{margin:0;padding-left:18px}
+.log-item li{font-size:13.7px;color:var(--ink-2);margin-bottom:5px}
+.log-item li::marker{color:#C6CCC4}
 
-  /* ===== FAQ ===== */
-  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:9px}
-  details summary{font-size:14.5px;font-weight:600;cursor:pointer;list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";float:right;color:var(--dim);font-weight:400}
-  details[open] summary::after{content:"–"}
-  details p{margin-top:10px;font-size:13.5px}
+/* ---------- FAQ ---------- */
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin-bottom:9px;box-shadow:var(--shadow)}
+details summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--ink-3);font-weight:400}
+details[open] summary::after{content:"－"}
+details p{margin:10px 0 0;font-size:13.7px;color:var(--ink-2)}
 
-  .warn{background:#1b1810;border:1px solid #3a3220;border-radius:14px;padding:15px 16px;
-        color:var(--warn);font-size:13.5px;line-height:1.8;margin-top:14px}
-  .quote{border-left:3px solid var(--ac);background:rgba(59,130,246,.06);border-radius:0 12px 12px 0;
-         padding:14px 16px;font-size:14px;color:var(--tx);line-height:1.85;margin-top:16px}
-  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .links a{background:var(--card);border:1px solid var(--line);border-radius:10px;
-           padding:10px 14px;font-size:13.5px;color:var(--tx)}
-  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
-         text-align:center;color:var(--dim);font-size:12.5px;line-height:2}
+/* ---------- 联系 ---------- */
+.links{display:flex;flex-wrap:wrap;gap:9px}
+.links a{
+  font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+}
+footer{padding:46px 0 40px;text-align:center;color:var(--ink-3);font-size:12.8px;line-height:1.9}
+footer b{color:var(--ink-2)}
 
-  @media (min-width:760px){
-    .hero{grid-template-columns:1fr 250px;gap:24px}
-    .hero-txt{text-align:left}
-    .logo{margin-left:0}
-    .btns{margin-left:0;margin-right:0}
-    .hint{text-align:left}
-    .grid.two{grid-template-columns:1fr 1fr}
-    .flow{grid-template-columns:repeat(3,1fr)}
-    .phones{justify-content:flex-start}
-  }
+@media (max-width:720px){
+  .hero{padding:34px 0 14px}
+  .hero h1{font-size:33px}
+  .hero p{font-size:15px}
+  .sec{padding:34px 0 6px}
+  .sec h2{font-size:22px}
+  .g3,.g2,.preview,.steps,.feat,.dl-grid,.specs{grid-template-columns:1fr}
+  .nav .links{display:none}
+  .card{padding:19px}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="打开目录">☰ 目录</button>
-  <div class="topbar-title">隐盾 · 官网</div>
-  <a class="topbar-dl" href="#download">下载</a>
-</div>
-
-<div class="drawer-mask" id="drawer-mask"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-head"><span>隐盾</span><button class="drawer-close" id="drawer-close" aria-label="关闭">×</button></div>
-  <a href="#top" data-close>🏠&nbsp;&nbsp;官网首页</a>
-  <a href="#why" data-close>💡&nbsp;&nbsp;为什么需要</a>
-  <a href="#look" data-close>📱&nbsp;&nbsp;界面预览</a>
-  <a href="#feature" data-close>🧩&nbsp;&nbsp;功能一览</a>
-  <a href="#crypto" data-close>🔐&nbsp;&nbsp;加密原理</a>
-  <a href="#download" data-close>📥&nbsp;&nbsp;下载安装</a>
-  <a href="#guide" data-close>📖&nbsp;&nbsp;使用手册</a>
-  <a href="#changelog" data-close>📝&nbsp;&nbsp;更新日志</a>
-  <a href="#privacy" data-close>🔒&nbsp;&nbsp;隐私与权限</a>
-  <a href="#faq" data-close>❓&nbsp;&nbsp;常见问题</a>
-  <a href="#contact" data-close>🍟&nbsp;&nbsp;联系我们</a>
-</aside>
-
-<!-- ================= 首屏 ================= -->
-<header class="hero" id="top">
-  <div class="hero-txt">
-    <div class="logo"></div>
-    <h1>隐盾</h1>
-    <div class="slogan">随身密码保险库<br><b>不联网、不上传</b>，数据只留在你自己的设备里</div>
-    <div class="ver">V1.3.0 · Build 6</div>
-    <div class="btns">
-      <a class="btn" href="#download">免费下载 ↓</a>
-      <a class="btn ghost" href="#feature">先看看它能做什么</a>
-    </div>
-    <div class="hint">安卓 7.0 及以上 · 仅 158 KB · 无广告无内购<br>点上面的按钮可以先挑下载方式</div>
+<nav class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>隐盾</a>
+  <div class="links">
+    <a href="#why">为什么</a>
+    <a href="#feature">功能</a>
+    <a href="#crypto">加密</a>
+    <a href="#guide">手册</a>
+    <a href="#changelog">日志</a>
+    <a href="#faq">问答</a>
+    <a href="#contact">联系</a>
   </div>
+  <a class="dl" href="#download">下载</a>
+</nav>
 
-  <div>
-    <div class="phones">
-      <div class="phone">
-        <div class="screen">
-          <div class="ph-top">
-            <div class="ph-title">隐盾 <span>16 条记录</span></div>
-            <div class="ph-search">搜索平台 / 账号 / 备注</div>
-          </div>
-          <div class="ph-list">
-            <div class="ph-card">
-              <div class="ph-row"><div class="ph-ico">微</div><div><div class="ph-name">微信</div><div class="ph-acc">z***3@qq.com</div></div></div>
-              <div class="ph-pwd"><span>密码 ••••••••</span><span class="ph-chip">复制</span></div>
-            </div>
-            <div class="ph-card">
-              <div class="ph-row"><div class="ph-ico">G</div><div><div class="ph-name">GitHub</div><div class="ph-acc">hamiguaemoji</div></div></div>
-              <div class="ph-pwd"><span>密码 ••••••••</span><span class="ph-chip">TOTP 30s</span></div>
-            </div>
-            <div class="ph-card">
-              <div class="ph-row"><div class="ph-ico">银</div><div><div class="ph-name">银行卡</div><div class="ph-acc">**** 6688</div></div></div>
-              <div class="ph-pwd"><span>密码 ••••••••</span><span class="ph-chip">复制</span></div>
-            </div>
-            <div class="ph-card">
-              <div class="ph-row"><div class="ph-ico">S</div><div><div class="ph-name">Steam</div><div class="ph-acc">hami****</div></div></div>
-              <div class="ph-pwd"><span>密码 ••••••••</span><span class="ph-chip">复制</span></div>
-            </div>
-          </div>
-          <div class="ph-fab">＋</div>
-        </div>
-      </div>
-    </div>
-    <div class="phone-cap">界面示意</div>
+<header class="hero wrap" id="top">
+  <span class="badge">🔒 不联网 · 不上传 · 158 KB</span>
+  <h1>密码存在自己手机上<br><em>谁也拿不走</em></h1>
+  <p>隐盾是一个安卓密码管理器。安装包里没有联网权限，密码只存在你这台机器的加密文件里。</p>
+  <div class="actions">
+    <a class="btn btn-dark" href="#download">免费下载</a>
+    <a class="btn btn-light" href="#feature">看看功能</a>
   </div>
+  <div class="meta">V1.3.0 · Android 7.0+ · 无广告无内购</div>
 </header>
 
-<div class="stats">
-  <div><b>3 种</b><span>解锁方式</span></div>
-  <div><b>25 万次</b><span>PBKDF2 迭代</span></div>
-  <div><b>8 种</b><span>CSV 格式互导</span></div>
-</div>
+<main class="wrap">
 
-<!-- ================= 为什么需要 ================= -->
+<!-- 为什么 -->
 <section class="sec" id="why">
-  <span class="sec-tag">为什么需要</span>
-  <h2>密码记在脑子里会忘，存在别处会漏</h2>
-  <p class="sec-sub">绝大多数账号被盗，不是因为被黑客单独盯上，而是密码复用、随手截图、存在聊天记录和备忘录里。</p>
-  <div class="grid two">
-    <div class="item"><span class="ico">🔁</span><b>一个密码用到底</b><span>一个平台泄露，撞库脚本会拿同一串去试你所有的账号。分开存、每个都不一样，才是真正的第一道保险。</span></div>
-    <div class="item"><span class="ico">📷</span><b>截图和备忘录</b><span>相册和备忘录不加密、会同步、随手一滑就看得到，手机借人时尤其尴尬。</span></div>
-    <div class="item"><span class="ico">☁️</span><b>云端密码库的风险</b><span>云同步意味着密文也在别人服务器上。「服务器被拖库」这类事，只能靠你的主密码硬撑。</span></div>
-    <div class="item"><span class="ico">🧠</span><b>记不住就只能套简单</b><span>密码越简单越好记，也越好猜。有个地方替你记，你才有底气用长密码。</span></div>
+  <div class="sec-head">
+    <span class="chip">为什么需要</span>
+    <h2>密码记在脑子里会忘，存在别处会漏</h2>
+    <p class="sub">绝大多数账号被盗，不是因为被黑客单独盯上，而是密码复用、随手截图、存在聊天记录和备忘录里。</p>
   </div>
-  <div class="quote">隐盾的做法很简单：把密码放进一个只有你能打开、且永远不会离开这台手机的本地加密文件里。</div>
+  <div class="grid g2">
+    <div class="card tint-mint">
+      <span class="ico">🔁</span>
+      <h3>一个密码用到底</h3>
+      <p>一个平台泄露，撞库脚本会拿同一串去试你所有的账号。分开存、每个都不一样，才是第一道保险。</p>
+    </div>
+    <div class="card tint-peach">
+      <span class="ico">📷</span>
+      <h3>截图和备忘录</h3>
+      <p>相册和备忘录不加密、会同步、随手一滑就看得到，手机借人时尤其尴尬。</p>
+    </div>
+    <div class="card tint-sky">
+      <span class="ico">☁️</span>
+      <h3>云端密码库的风险</h3>
+      <p>云同步意味着密文也在别人服务器上。「服务器被拖库」这类事，只能靠你的主密码硬撑。</p>
+    </div>
+    <div class="card tint-lilac">
+      <span class="ico">🧠</span>
+      <h3>记不住就只能套简单</h3>
+      <p>密码越简单越好记，也越好猜。有个地方替你记，你才有底气用长密码。</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px">隐盾的做法很简单：把密码放进一个只有你能打开、且永远不会离开这台手机的本地加密文件里。</div>
 </section>
 
-<!-- ================= 界面 ================= -->
+<!-- 界面预览 -->
 <section class="sec" id="look">
-  <span class="sec-tag">界面预览</span>
-  <h2>打开就能看，点一下就能复制</h2>
-  <p class="sec-sub">列表按添加时间排，支持搜索；密码默认打码，要看、要复制各有一个按钮。</p>
-  <div class="phones" style="margin-top:18px">
-    <div>
-      <div class="phone">
-        <div class="screen">
-          <div class="ph-top">
-            <div class="ph-title">首页<span>搜索 · 添加</span></div>
-          </div>
-          <div class="ph-sec">我的保险库</div>
-          <div class="ph-group">
-            <div class="ph-item">📱 微信 <s>›</s></div>
-            <div class="ph-item">💻 GitHub（TOTP） <s>›</s></div>
-            <div class="ph-item">🏦 银行卡 <s>›</s></div>
-          </div>
-          <div class="ph-sec">常用</div>
-          <div class="ph-group">
-            <div class="ph-item">🔐 生成密码 <s>›</s></div>
-            <div class="ph-item">📦 数据迁移 <s>›</s></div>
-          </div>
-        </div>
-      </div>
-      <div class="phone-cap">列表与分组</div>
+  <div class="sec-head">
+    <span class="chip">界面预览</span>
+    <h2>打开就能看，点一下就能复制</h2>
+    <p class="sub">列表按添加时间排，支持搜索；密码默认打码，要看、要复制各有一个按钮。</p>
+  </div>
+  <div class="preview">
+    <div class="phone">
+      <div class="bar"><b>我的保险库</b><span>首页 · 搜索 · 添加</span></div>
+      <div class="row tint-mint"><span class="ava">🔐</span><div><div class="nm">微信</div><div class="sub2">常用</div></div><span class="tag">复制</span></div>
+      <div class="row tint-sky"><span class="ava">🔐</span><div><div class="nm">GitHub</div><div class="sub2">带 TOTP</div></div><span class="tag">复制</span></div>
+      <div class="row tint-butter"><span class="ava">🔐</span><div><div class="nm">银行卡</div><div class="sub2">备注已加密</div></div><span class="tag">复制</span></div>
+      <div class="row tint-lilac"><span class="ava">🔐</span><div><div class="nm">游戏账号</div><div class="sub2">弱密码提醒</div></div><span class="tag">复制</span></div>
     </div>
-
-    <div>
-      <div class="phone">
-        <div class="screen">
-          <div class="ph-top">
-            <div class="ph-title">设置<span>V1.3.0</span></div>
-          </div>
-          <div class="ph-sec">安全</div>
-          <div class="ph-group">
-            <div class="ph-item">🔑 解锁方式 <s>›</s></div>
-            <div class="ph-item">🔒 修改主密码 <s>›</s></div>
-          </div>
-          <div class="ph-sec">数据</div>
-          <div class="ph-group">
-            <div class="ph-item">📤 导出加密备份 <s>›</s></div>
-            <div class="ph-item">📥 导入加密备份 <s>›</s></div>
-          </div>
-          <div class="ph-sec">其他</div>
-          <div class="ph-group">
-            <div class="ph-item">🎨 主题外观 <s>›</s></div>
-            <div class="ph-item">❓ 意见反馈 <s>›</s></div>
-          </div>
-        </div>
-      </div>
-      <div class="phone-cap">设置与数据迁移</div>
+    <div class="phone">
+      <div class="bar"><b>设置</b><span>V1.3.0</span></div>
+      <div class="row tint-pink"><span class="ava">🔑</span><div><div class="nm">解锁方式</div><div class="sub2">密码 · 六位数字 · 图案</div></div></div>
+      <div class="row tint-mint"><span class="ava">📤</span><div><div class="nm">导出加密备份</div><div class="sub2">.yindun 文件</div></div></div>
+      <div class="row tint-sky"><span class="ava">📥</span><div><div class="nm">导入加密备份</div><div class="sub2">换手机搬家</div></div></div>
+      <div class="row tint-lilac"><span class="ava">🎨</span><div><div class="nm">主题外观</div><div class="sub2">8 种配色</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ================= 功能 ================= -->
+<!-- 功能 -->
 <section class="sec" id="feature">
-  <span class="sec-tag">功能一览</span>
-  <h2>该有的都有，用不到的都不塞</h2>
-  <p class="sec-sub">不堆功能，只做密码管理真正会用到的几件事。</p>
-  <div class="grid two">
-    <div class="item"><span class="num">01</span><b>三种解锁方式</b><span>自定义密码、六位数字密码、图案连线。建库时选一个，之后随时能在设置里更换，换的时候只换密钥，记录一条不动。</span></div>
-    <div class="item"><span class="num">02</span><b>本地加密存储</b><span>PBKDF2 迭代 25 万次派生密钥，AES-256-GCM 加密，每次保存都用新的随机 IV，主密码本身不被保存。</span></div>
-    <div class="item"><span class="num">03</span><b>密码生成器</b><span>按长度和字符类型随机生成，觉得不够强就换一个，省得自己想。</span></div>
-    <div class="item"><span class="num">04</span><b>TOTP 两步验证</b><span>存好密钥后在条目上直接显示动态验证码，也支持用相机扫描二维码录入（图像只在内存解码，不落盘）。</span></div>
-    <div class="item"><span class="num">05</span><b>中文拼音搜索</b><span>输「微信」能搜到，输 weixin 或 wx 也能搜到，全拼和首字母都认。</span></div>
-    <div class="item"><span class="num">06</span><b>加密备份与迁移</b><span>导出 .yindun 加密文件，换手机导入即可恢复；也支持与 8 种常见密码管理器的 CSV 互导。</span></div>
-    <div class="item"><span class="num">07</span><b>自动锁定</b><span>切到后台立即上锁，切回来必须重新解锁，别人拿走你的手机也看不到内容。</span></div>
-    <div class="item"><span class="num">08</span><b>输错惩罚</b><span>连续输错会逐步延长等待时间，累计次数不清零，防止有人拿着手机慢慢试。</span></div>
+  <div class="sec-head">
+    <span class="chip">功能一览</span>
+    <h2>该有的都有，用不到的都不塞</h2>
+    <p class="sub">不堆功能，只做密码管理真正会用到的几件事。</p>
+  </div>
+  <div class="feat">
+    <div class="item"><div class="n">01</div><h4>三种解锁方式</h4><p>自定义密码、六位数字密码、图案连线。建库时选一个，之后随时能在设置里更换，换的时候只换密钥，记录一条不动。</p></div>
+    <div class="item"><div class="n">02</div><h4>本地加密存储</h4><p>PBKDF2 迭代 25 万次派生密钥，AES-256-GCM 加密，每次保存都用新的随机 IV，主密码本身不被保存。</p></div>
+    <div class="item"><div class="n">03</div><h4>密码生成器</h4><p>按长度和字符类型随机生成，觉得不够强就换一个，省得自己想。</p></div>
+    <div class="item"><div class="n">04</div><h4>TOTP 两步验证</h4><p>存好密钥后在条目上直接显示动态验证码，也支持用相机扫描二维码录入（图像只在内存解码，不落盘）。</p></div>
+    <div class="item"><div class="n">05</div><h4>中文拼音搜索</h4><p>输「微信」能搜到，输 weixin 或 wx 也能搜到，全拼和首字母都认。</p></div>
+    <div class="item"><div class="n">06</div><h4>加密备份与迁移</h4><p>导出 .yindun 加密文件，换手机导入即可恢复；也支持与 8 种常见密码管理器的 CSV 互导。</p></div>
+    <div class="item"><div class="n">07</div><h4>自动锁定</h4><p>切到后台立即上锁，切回来必须重新解锁，别人拿走你的手机也看不到内容。</p></div>
+    <div class="item"><div class="n">08</div><h4>输错惩罚</h4><p>连续输错会逐步延长等待时间，累计次数不清零，防止有人拿着手机慢慢试。</p></div>
   </div>
 </section>
 
-<!-- ================= 加密原理 ================= -->
+<!-- 加密 -->
 <section class="sec" id="crypto">
-  <span class="sec-tag">加密原理</span>
-  <h2>你的密码是这样变成一堆乱码的</h2>
-  <p class="sec-sub">没有云、没有服务器参与，全部在这台手机上完成。</p>
-  <div class="flow">
-    <div><b>1 · 你的解锁凭据</b><span>自定义密码 / 六位数字 / 图案，只在你输入的那一刻存在内存里。</span></div>
-    <div><b>2 · PBKDF2 派生密钥</b><span>和随机盐一起迭代 25 万次，得到一把 256 位密钥。迭代让暴力穷举变得很贵。</span></div>
-    <div><b>3 · AES-256-GCM 加密</b><span>用这把密钥加密整份数据，每次保存换一个随机 IV。没有这把密钥，文件只是一串乱码。</span></div>
+  <div class="sec-head">
+    <span class="chip">加密原理</span>
+    <h2>你的密码是这样变成一堆乱码的</h2>
+    <p class="sub">没有云、没有服务器参与，全部在这台手机上完成。</p>
   </div>
-  <div class="warn">所以忘记解锁凭据等于永久失去数据：开发者手里没有你的密钥，也没有任何备用通道或远程解密能力。</div>
-</section>
-
-<!-- ================= 下载 ================= -->
-<section class="sec" id="download">
-  <span class="sec-tag">下载安装</span>
-  <h2>选一个能打开的渠道</h2>
-  <p class="sec-sub">三个都是同一个安装包，随便选；哪个都打不开时再来找我。</p>
-
-  <div class="item" style="margin-top:16px">
-    <dl class="kv">
-      <dt>最新版本</dt><dd>V1.3.0（Build 6）</dd>
-      <dt>安装包大小</dt><dd>158 KB</dd>
-      <dt>系统要求</dt><dd>Android 7.0（API 24）及以上</dd>
-      <dt>价格</dt><dd>免费 · 无广告 · 无内购</dd>
-      <dt>首次发布</dt><dd>V1.0.0 · 2026 年 11 月</dd>
-      <dt>开发者</dt><dd>哈密瓜EMOJI（个人独立开发）</dd>
-    </dl>
-  </div>
-
-  <div class="btns" style="margin-top:14px">
-    <a class="btn" href="https://www.pgyer.com/yindun-android">蒲公英分发（推荐）</a>
-    <a class="btn ghost" href="https://1855164559.share.123pan.cn/123pan/v3HCvd-nYO1">123 云盘（备用）</a>
-    <a class="btn ghost" href="https://github.com/hamiguaemoji/yindun/releases/tag/v1.3.0">GitHub 下载</a>
-  </div>
-  <p class="hint">安装时若提示「未知来源应用」，允许即可；装好后应用不需要联网权限。</p>
-</section>
-
-<!-- ================= 使用手册 ================= -->
-<section class="sec" id="guide">
-  <span class="sec-tag">使用手册</span>
-  <h2>四步就能用起来</h2>
-  <p class="sec-sub">第一次用大概两分钟，之后每天就是解锁、复制、锁上。</p>
   <div class="steps">
-    <div class="step"><b>选解锁方式并建库</b><span>自定义密码最稳，六位数字和图案更方便但组合数少。凭据不会保存在任何地方，请一定记牢——忘记只能重置，本机数据会被清空。</span></div>
-    <div class="step"><b>录入账号</b><span>点右下角「＋」，填平台名、账号、密码；需要的话再加备注和 TOTP 密钥。保存后条目会出现在首页列表里。</span></div>
-    <div class="step"><b>日常使用</b><span>点条目上的「复制账号」「复制密码」直接拿到；要看明文点「显示密码」。搜索框支持中文和拼音。</span></div>
-    <div class="step"><b>导出加密备份</b><span>设置 → 数据迁移 → 导出加密备份。第一栏输当前主密码确认身份，第二栏可选填额外导出密码（留空就用主密码）。这个 .yindun 文件要另存一份，别只放在同一台手机上。</span></div>
-    <div class="step"><b>换手机</b><span>新机装好后，在同一个入口选「导入加密备份」，选择那个 .yindun 文件，输入导出时用的密码即可全部恢复。</span></div>
-    <div class="step"><b>想换解锁方式</b><span>设置 → 解锁方式，先验证当前凭据，再选新的方式。数据不会丢，只是密钥换了一次。</span></div>
+    <div class="step tint-mint"><span class="k">1 · 你的解锁凭据</span><h4>只存在内存里</h4><p>自定义密码 / 六位数字 / 图案，只在你输入的那一刻存在内存里。</p></div>
+    <div class="step tint-peach"><span class="k">2 · PBKDF2 派生密钥</span><h4>25 万次迭代</h4><p>和随机盐一起迭代 25 万次，得到一把 256 位密钥。迭代让暴力穷举变得很贵。</p></div>
+    <div class="step tint-sky"><span class="k">3 · AES-256-GCM</span><h4>每次换新 IV</h4><p>用这把密钥加密整份数据，每次保存换一个随机 IV。没有这把密钥，文件只是一串乱码。</p></div>
+  </div>
+  <div class="note">所以忘记解锁凭据等于永久失去数据：<b>开发者手里没有你的密钥</b>，也没有任何备用通道或远程解密能力。</div>
+</section>
+
+<!-- 下载 -->
+<section class="sec" id="download">
+  <div class="sec-head">
+    <span class="chip">下载安装</span>
+    <h2>选一个能打开的渠道</h2>
+    <p class="sub">三个都是同一个安装包，随便选；哪个都打不开时再来找我。</p>
+  </div>
+  <div class="dl-grid">
+    <a class="dl-card" href="https://www.pgyer.com/yindun-android">
+      <span class="t">蒲公英分发</span><span class="d">推荐，页面最快</span><span class="arw">去下载 →</span>
+    </a>
+    <a class="dl-card" href="https://www.123pan.com/s/PL0eVv-PS5A">
+      <span class="t">123 云盘</span><span class="d">备用渠道</span><span class="arw">去下载 →</span>
+    </a>
+    <a class="dl-card" href="https://github.com/hamiguaemoji/yindun/releases/tag/v1.3.0">
+      <span class="t">GitHub</span><span class="d">直接下 apk</span><span class="arw">去下载 →</span>
+    </a>
+  </div>
+  <div class="specs">
+    <div class="spec"><dt>最新版本</dt><dd>V1.3.0（Build 6）</dd></div>
+    <div class="spec"><dt>安装包大小</dt><dd>158 KB</dd></div>
+    <div class="spec"><dt>系统要求</dt><dd>Android 7.0+</dd></div>
+    <div class="spec"><dt>价格</dt><dd>免费 · 无广告</dd></div>
+    <div class="spec"><dt>首次发布</dt><dd>V1.0.0 · 2026.11</dd></div>
+    <div class="spec"><dt>开发者</dt><dd>哈密瓜EMOJI</dd></div>
+  </div>
+  <div class="note" style="margin-top:12px">安装时若提示「未知来源应用」，允许即可；装好后应用<b>不需要联网权限</b>。</div>
+</section>
+
+<!-- 手册 -->
+<section class="sec" id="guide">
+  <div class="sec-head">
+    <span class="chip">使用手册</span>
+    <h2>四步就能用起来</h2>
+    <p class="sub">第一次用大概两分钟，之后每天就是解锁、复制、锁上。</p>
+  </div>
+  <div class="guide">
+    <div class="g-item"><div class="num tint-mint">1</div><div><h4>选解锁方式并建库</h4><p>自定义密码最稳，六位数字和图案更方便但组合数少。凭据不会保存在任何地方，请一定记牢——忘记只能重置，本机数据会被清空。</p></div></div>
+    <div class="g-item"><div class="num tint-peach">2</div><div><h4>录入账号</h4><p>点右下角「＋」，填平台名、账号、密码；需要的话再加备注和 TOTP 密钥。保存后条目会出现在首页列表里。</p></div></div>
+    <div class="g-item"><div class="num tint-sky">3</div><div><h4>日常使用</h4><p>点条目上的「复制账号」「复制密码」直接拿到；要看明文点「显示密码」。搜索框支持中文和拼音。</p></div></div>
+    <div class="g-item"><div class="num tint-lilac">4</div><div><h4>导出加密备份</h4><p>设置 → 数据迁移 → 导出加密备份。第一栏输当前主密码确认身份，第二栏可选填额外导出密码（留空就用主密码）。这个 .yindun 文件要另存一份，别只放在同一台手机上。</p></div></div>
   </div>
 </section>
 
-<!-- ================= 更新日志 ================= -->
+<!-- 更新日志 -->
 <section class="sec" id="changelog">
-  <span class="sec-tag">更新日志</span>
-  <h2>每个版本改了什么</h2>
-  <p class="sec-sub">只写实际改动，不写「若干优化」。</p>
-  <div style="margin-top:16px">
-    <div class="log-item">
-      <b>V1.3.0</b><time>2026 年 12 月</time>
-      <ul>
-        <li>内核重写：脱离第三方打包壳，改为纯 Java 原生实现</li>
-        <li>安装包从 8.51 MB 降到 158 KB，装完占用大幅减少</li>
-        <li>界面逐屏还原，操作路径与上一版一致</li>
-        <li>新增「安全体检」：查出重复密码、弱密码、未开二步验证的账号给分数</li>
-        <li>新增列表长按直接复制密码，不用点进详情</li>
-        <li>编辑页实时显示 TOTP 验证码，每 30 秒刷新</li>
-        <li>保留 8 种 CSV 导出、8 种第三方导入、三种解锁方式、中文拼音搜索、自动锁、自定义主题</li>
-        <li>权限与加密方式不变：无网络权限、PBKDF2 25 万次、AES-256-GCM</li>
-      </ul>
-    </div>
-    <div class="log-item">
-      <b>V1.2.0</b><time>2026 年 11 月</time>
-      <ul>
-        <li>新增三种解锁方式：自定义密码、六位数字密码、图案连线，支持随时更换</li>
-        <li>新增中文拼音搜索，全拼与首字母简拼都能命中</li>
-        <li>导出加密备份改为「主密码 + 可选额外导出密码」两个输入框</li>
-        <li>修复设置页滑动时误触发项目的问题</li>
-        <li>修复选择文件后应用被自动锁定、流程被打断的问题</li>
-        <li>修复用户协议读到最底仍无法勾选同意的问题</li>
-        <li>关于页内嵌可滑动的更新日志</li>
-        <li>意见反馈页改为五个平台入口</li>
-      </ul>
-    </div>
-    <div class="log-item">
-      <b>V1.1.1</b><time>2026 年 11 月</time>
-      <ul><li>安全键盘防夺焦加固</li><li>更新日志弹窗改为单容器滚动</li></ul>
-    </div>
-    <div class="log-item">
-      <b>V1.1.0</b><time>2026 年 11 月</time>
-      <ul>
-        <li>全新的全屏设置中心：数据迁移 / 安全密码 / 合规隐私 / 应用关于</li>
-        <li>平板与折叠屏双列适配</li>
-        <li>安全键盘重构，改为末尾追加与末位删除</li>
-        <li>备份导出改用系统文件框架</li>
-        <li>新增「检查更新」与「意见反馈」入口</li>
-      </ul>
-    </div>
-    <div class="log-item">
-      <b>V1.0.0</b><time>2026 年 11 月</time>
-      <ul><li>首个正式版本：本地加密保险库（PBKDF2 25 万次 + AES-256-GCM）、零联网、密码生成器</li></ul>
-    </div>
+  <div class="sec-head">
+    <span class="chip">更新日志</span>
+    <h2>每个版本改了什么</h2>
+    <p class="sub">只写实际改动，不写「若干优化」。</p>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.3.0</b><time>2026 年 12 月</time></div>
+    <ul>
+      <li>内核重写：脱离第三方打包壳，改为纯 Java 原生实现</li>
+      <li>安装包从 8.51 MB 降到 158 KB，装完占用大幅减少</li>
+      <li>界面逐屏还原，操作路径与上一版一致</li>
+      <li>新增「安全体检」：查出重复密码、弱密码、未开二步验证的账号给分数</li>
+      <li>新增列表长按直接复制密码，不用点进详情</li>
+      <li>编辑页实时显示 TOTP 验证码，每 30 秒刷新</li>
+      <li>保留 8 种 CSV 导出、8 种第三方导入、三种解锁方式、中文拼音搜索、自动锁、自定义主题</li>
+      <li>权限与加密方式不变：无网络权限、PBKDF2 25 万次、AES-256-GCM</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.2.0</b><time>2026 年 11 月</time></div>
+    <ul>
+      <li>新增三种解锁方式：自定义密码、六位数字密码、图案连线，支持随时更换</li>
+      <li>新增中文拼音搜索，全拼与首字母简拼都能命中</li>
+      <li>导出加密备份改为「主密码 + 可选额外导出密码」两个输入框</li>
+      <li>修复设置页滑动时误触发项目的问题</li>
+      <li>修复选择文件后应用被自动锁定、流程被打断的问题</li>
+      <li>关于页内嵌可滑动的更新日志</li>
+      <li>意见反馈页改为五个平台入口</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.1.1</b><time>2026 年 11 月</time></div>
+    <ul>
+      <li>安全键盘防夺焦加固</li>
+      <li>更新日志弹窗改为单容器滚动</li>
+    </ul>
   </div>
 </section>
 
-<!-- ================= 隐私 ================= -->
+<!-- 隐私 -->
 <section class="sec" id="privacy">
-  <span class="sec-tag">隐私与权限</span>
-  <h2>没有联网权限，就没有「偷偷上传」这回事</h2>
-  <p class="sec-sub">不靠承诺，靠安装包里根本没有这条权限。</p>
-  <div class="grid two">
-    <div class="item"><b>不申请网络权限</b><span>AndroidManifest 里不包含 INTERNET，应用在系统层面无法建立任何网络连接。</span></div>
-    <div class="item"><b>只申请三项权限</b><span>相机（仅扫码，图像只内存解码）、震动（按键反馈）、存储写入（仅导出备份时用）。不申请通讯录、短信、麦克风、定位。</span></div>
-    <div class="item"><b>没有后门和备用钥匙</b><span>主密码不存明文，只用来本地派生密钥；开发者不具备远程解密能力。</span></div>
-    <div class="item"><b>本站也不统计</b><span>这个页面不含任何统计、指纹或广告脚本，不记录访问者信息。</span></div>
+  <div class="sec-head">
+    <span class="chip">隐私与权限</span>
+    <h2>没有联网权限，就没有「偷偷上传」这回事</h2>
+    <p class="sub">不靠承诺，靠安装包里根本没有这条权限。</p>
   </div>
-  <div class="warn">请定期导出加密备份并单独保管备份密码。卸载应用、手机丢失或恢复出厂设置会一并抹掉本地数据，没有备份就无法恢复。</div>
+  <div class="grid g2">
+    <div class="card tint-mint"><span class="ico">🚫</span><h3>不申请网络权限</h3><p>AndroidManifest 里不包含 INTERNET，应用在系统层面无法建立任何网络连接。</p></div>
+    <div class="card tint-peach"><span class="ico">🔓</span><h3>只申请三项权限</h3><p>相机（仅扫码，图像只内存解码）、震动（按键反馈）、存储写入（仅导出备份时用）。不申请通讯录、短信、麦克风、定位。</p></div>
+    <div class="card tint-sky"><span class="ico">🔑</span><h3>没有后门和备用钥匙</h3><p>主密码不存明文，只用来本地派生密钥；开发者不具备远程解密能力。</p></div>
+    <div class="card tint-lilac"><span class="ico">👀</span><h3>本站也不统计</h3><p>这个页面不含任何统计、指纹或广告脚本，不记录访问者信息。</p></div>
+  </div>
+  <div class="note" style="margin-top:14px">请定期导出加密备份并单独保管备份密码。卸载应用、手机丢失或恢复出厂设置会一并抹掉本地数据，没有备份就无法恢复。</div>
 </section>
 
-<!-- ================= FAQ ================= -->
+<!-- FAQ -->
 <section class="sec" id="faq">
-  <span class="sec-tag">常见问题</span>
-  <h2>大家最常问的几个</h2>
-  <div style="margin-top:16px">
-    <details><summary>忘记解锁凭据了，能找回吗？</summary><p>不能。加密是在你的设备上完成的，开发者手里没有你的密钥，也没有任何远程解密能力。忘记只能重置保险库，本机数据会被清空，重置前请先确认是否还有导出的加密备份。</p></details>
-    <details><summary>会不会偷偷上传我的密码？</summary><p>不会，也没这个能力：应用没有申请联网权限，安装包里连 INTERNET 声明都没有，系统层面就发不出去数据。</p></details>
-    <details><summary>换手机怎么迁移？</summary><p>旧机导出 .yindun 加密备份，把文件传到新机，在新机用「导入加密备份」选择该文件并输入导出时设的密码。注意：新旧机的凭据可以不一样，备份只认导出时用的那个密码。</p></details>
-    <details><summary>三种解锁方式哪个更安全？</summary><p>自定义密码最安全，长密码的组合数远大于六位数字和图案。六位数字有一百万种组合，图案的连线组合更少，二者胜在快。加了本地 25 万次迭代能提高穷举成本，但物理安全性仍弱于长密码。</p></details>
-    <details><summary>数据存在哪里？会占很多空间吗？</summary><p>存在应用自己的本地存储里，和你输入的内容大小差不多，几百条记录也只有几百 KB。卸载应用会一并删除。</p></details>
-    <details><summary>能导入我以前的密码吗？</summary><p>支持 8 种常见密码管理器的 CSV 导出文件，也支持从「账号本子」的 JSON 备份导入。导入是本地解析，不经任何服务器。</p></details>
-    <details><summary>为什么不做云同步和指纹解锁？</summary><p>云同步意味着密文要放到别人的服务器上，这跟「数据只在你设备里」的定位冲突，所以暂时不做。指纹解锁需要原生代码支持，当前是单文件网页套壳的形态，加不了。</p></details>
-    <details><summary>收费吗？</summary><p>免费，无广告、无内购，由个人独立开发和维护。</p></details>
+  <div class="sec-head">
+    <span class="chip">常见问题</span>
+    <h2>大家最常问的几个</h2>
   </div>
+  <details><summary>忘记解锁凭据了，能找回吗？</summary><p>不能。加密是在你的设备上完成的，开发者手里没有你的密钥，也没有任何远程解密能力。忘记只能重置保险库，本机数据会被清空，重置前请先确认是否还有导出的加密备份。</p></details>
+  <details><summary>会不会偷偷上传我的密码？</summary><p>不会，也没这个能力：应用没有申请联网权限，安装包里连 INTERNET 声明都没有，系统层面就发不出去数据。</p></details>
+  <details><summary>换手机怎么迁移？</summary><p>旧机导出 .yindun 加密备份，把文件传到新机，在新机用「导入加密备份」选择该文件并输入导出时设的密码。注意：新旧机的凭据可以不一样，备份只认导出时用的那个密码。</p></details>
+  <details><summary>三种解锁方式哪个更安全？</summary><p>自定义密码最安全，长密码的组合数远大于六位数字和图案。六位数字有一百万种组合，图案的连线组合更少，二者胜在快。加了本地 25 万次迭代能提高穷举成本，但物理安全性仍弱于长密码。</p></details>
+  <details><summary>数据存在哪里？会占很多空间吗？</summary><p>存在应用自己的本地存储里，和你输入的内容大小差不多，几百条记录也只有几百 KB。卸载应用会一并删除。</p></details>
+  <details><summary>能导入我以前的密码吗？</summary><p>支持 8 种常见密码管理器的 CSV 导出文件，也支持从「账号本子」的 JSON 备份导入。导入是本地解析，不经任何服务器。</p></details>
+  <details><summary>为什么不做云同步和指纹解锁？</summary><p>云同步意味着密文要放到别人的服务器上，这跟「数据只在你设备里」的定位冲突，所以不做。指纹解锁本身是本地能力，属于后续计划，会做的。</p></details>
 </section>
 
-<!-- ================= 联系 ================= -->
+<!-- 联系 -->
 <section class="sec" id="contact">
-  <span class="sec-tag">联系我们</span>
-  <h2>有问题直接说</h2>
-  <p class="sec-sub">功能建议、使用问题、发现漏洞都欢迎，看到都会回。</p>
+  <div class="sec-head">
+    <span class="chip">联系我们</span>
+    <h2>有问题直接说</h2>
+    <p class="sub">功能建议、使用问题、发现漏洞都欢迎，看到都会回。</p>
+  </div>
   <div class="links">
     <a href="https://www.coolapk.com/u/45429121">酷安</a>
     <a href="https://space.bilibili.com/3546728095549537">哔哩哔哩</a>
@@ -483,27 +465,13 @@
   </div>
 </section>
 
+</main>
+
 <footer>
-  隐盾 · 纯本地加密密码管理器<br>
+  <b>隐盾</b> · 纯本地加密密码管理器<br>
   Made by 哈密瓜EMOJI · 个人独立开发<br>
   本页面不含统计脚本，不收集访问信息
 </footer>
 
-<script>
-(function () {
-  var btn = document.getElementById('menu-btn');
-  var drawer = document.getElementById('drawer');
-  var mask = document.getElementById('drawer-mask');
-  var close = document.getElementById('drawer-close');
-  function open() { drawer.classList.add('on'); mask.classList.add('on'); }
-  function shut() { drawer.classList.remove('on'); mask.classList.remove('on'); }
-  if (btn) btn.addEventListener('click', open);
-  if (mask) mask.addEventListener('click', shut);
-  if (close) close.addEventListener('click', shut);
-  if (drawer) drawer.addEventListener('click', function (e) {
-    if (e.target.closest('[data-close]')) setTimeout(shut, 60);
-  });
-})();
-</script>
 </body>
 </html>
