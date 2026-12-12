@@ -262,6 +262,16 @@ footer b{color:var(--ink-2)}
   box-shadow:0 0 0 1px rgba(47,224,240,.20), 0 0 34px rgba(47,224,240,.28), 0 14px 30px rgba(0,0,0,.5);
 }
 footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+
+.reward{display:flex;gap:20px;align-items:center}
+.reward img{border-radius:14px;background:#fff;padding:6px;flex:0 0 auto}
+.reward h3{margin:0 0 6px;font-size:16px}
+.reward p{margin:0 0 8px;font-size:13.6px;color:var(--ink-2);line-height:1.6}
+.reward p.reward-tip{color:var(--ink-3);font-size:12.8px}
+@media (max-width:720px){
+  .reward{flex-direction:column;align-items:flex-start;gap:14px}
+  .reward img{width:150px;height:150px}
+}
 </style>
 </head>
 <body>
@@ -551,6 +561,23 @@ footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;marg
 
   <div class="note" style="margin-top:10px">
     隐盾不需要联网权限，也不会向你索要密码、验证码或人脸信息。<b>如果有人冒充作者来要这些，那一定不是作者。</b>
+  </div>
+</section>
+
+<!-- 赞赏 -->
+<section class="sec" id="reward">
+  <div class="sec-head">
+    <span class="chip">赞赏</span>
+    <h2>用得顺手，可以请我喝瓶水</h2>
+    <p class="sub">隐盾一直免费、无广告、无内购。赞赏完全自愿，不赞赏也能用全部功能。</p>
+  </div>
+  <div class="card reward">
+    <img src="img/reward.png" alt="哈密瓜EMOJI 的赞赏码" width="168" height="168" loading="lazy">
+    <div>
+      <h3>哈密瓜EMOJI 的赞赏码</h3>
+      <p>微信扫码即可，金额随意。<br>钱主要拿去续服务器和跑模型，不会拿去做别的。</p>
+      <p class="reward-tip">另外说一句：我不会以任何理由主动找你要钱或要密码，遇到那样的一律是假的。</p>
+    </div>
   </div>
 </section>
 
