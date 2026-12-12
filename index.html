@@ -272,15 +272,6 @@ footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;marg
   .reward{flex-direction:column;align-items:flex-start;gap:14px}
   .reward img{width:150px;height:150px}
 }
-
-.dl-meta{font-size:12.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em;
-  border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:rgba(255,255,255,.03)}
-.dl-grid{gap:10px}
-.dl-card{padding:16px}
-@media (max-width:720px){
-  #download .sec-head{margin-bottom:16px}
-  #download h2{font-size:21px}
-}
 </style>
 </head>
 <body>
@@ -321,17 +312,36 @@ footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;marg
 
 <main class="wrap">
 
+<!-- 为什么 -->
 <section class="sec" id="why">
   <div class="sec-head">
     <span class="chip">为什么需要</span>
-    <h2>密码记不住，就会到处将就</h2>
-    <p class="sub">账号被盗多半不是被盯上，而是密码复用、截图、存在备忘录里。</p>
+    <h2>密码记在脑子里会忘，存在别处会漏</h2>
+    <p class="sub">绝大多数账号被盗，不是因为被黑客单独盯上，而是密码复用、随手截图、存在聊天记录和备忘录里。</p>
   </div>
-  <div class="grid g3">
-    <div class="card tint-mint"><h3>一个密码用到底</h3><p>一处泄露，撞库脚本就拿它去试你所有账号。</p></div>
-    <div class="card tint-peach"><h3>截图和备忘录</h3><p>不加密、会同步，手机借人时特别尴尬。</p></div>
-    <div class="card tint-sky"><h3>记不住就只能套简单</h3><p>越简单越好猜，有地方替你记才敢用长密码。</p></div>
+  <div class="grid g2">
+    <div class="card tint-mint">
+      <span class="ico">🔁</span>
+      <h3>一个密码用到底</h3>
+      <p>一个平台泄露，撞库脚本会拿同一串去试你所有的账号。分开存、每个都不一样，才是第一道保险。</p>
+    </div>
+    <div class="card tint-peach">
+      <span class="ico">📷</span>
+      <h3>截图和备忘录</h3>
+      <p>相册和备忘录不加密、会同步、随手一滑就看得到，手机借人时尤其尴尬。</p>
+    </div>
+    <div class="card tint-sky">
+      <span class="ico">☁️</span>
+      <h3>云端密码库的风险</h3>
+      <p>云同步意味着密文也在别人服务器上。「服务器被拖库」这类事，只能靠你的主密码硬撑。</p>
+    </div>
+    <div class="card tint-lilac">
+      <span class="ico">🧠</span>
+      <h3>记不住就只能套简单</h3>
+      <p>密码越简单越好记，也越好猜。有个地方替你记，你才有底气用长密码。</p>
+    </div>
   </div>
+  <div class="note" style="margin-top:14px">隐盾的做法很简单：把密码放进一个只有你能打开、且永远不会离开这台手机的本地加密文件里。</div>
 </section>
 
 <!-- 界面预览 -->
@@ -361,34 +371,38 @@ footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;marg
   </div>
 </section>
 
+<!-- 功能 -->
 <section class="sec" id="feature">
   <div class="sec-head">
     <span class="chip">功能一览</span>
-    <h2>该有的都有</h2>
-    <p class="sub">只做密码管理真正会用到的几件事。</p>
+    <h2>该有的都有，用不到的都不塞</h2>
+    <p class="sub">不堆功能，只做密码管理真正会用到的几件事。</p>
   </div>
   <div class="feat">
-    <div class="item"><div class="n">01</div><h4>三种解锁方式</h4><p>自定义密码、六位数字、图案连线，随时可换，记录不动。</p></div>
-    <div class="item"><div class="n">02</div><h4>本地加密</h4><p>PBKDF2 迭代 25 万次 + AES-256-GCM，主密码不保存。</p></div>
-    <div class="item"><div class="n">03</div><h4>密码生成器</h4><p>按长度和字符类型随机生成，不够强就换一个。</p></div>
-    <div class="item"><div class="n">04</div><h4>TOTP 两步验证</h4><p>直接显示动态验证码，也能扫码录入，图像不落盘。</p></div>
-    <div class="item"><div class="n">05</div><h4>拼音搜索</h4><p>输「微信」能搜到，输 weixin、wx 也行。</p></div>
-    <div class="item"><div class="n">06</div><h4>备份与迁移</h4><p>导出加密文件换机恢复，也支持 8 种密码管理器的 CSV。</p></div>
+    <div class="item"><div class="n">01</div><h4>三种解锁方式</h4><p>自定义密码、六位数字密码、图案连线。建库时选一个，之后随时能在设置里更换，换的时候只换密钥，记录一条不动。</p></div>
+    <div class="item"><div class="n">02</div><h4>本地加密存储</h4><p>PBKDF2 迭代 25 万次派生密钥，AES-256-GCM 加密，每次保存都用新的随机 IV，主密码本身不被保存。</p></div>
+    <div class="item"><div class="n">03</div><h4>密码生成器</h4><p>按长度和字符类型随机生成，觉得不够强就换一个，省得自己想。</p></div>
+    <div class="item"><div class="n">04</div><h4>TOTP 两步验证</h4><p>存好密钥后在条目上直接显示动态验证码，也支持用相机扫描二维码录入（图像只在内存解码，不落盘）。</p></div>
+    <div class="item"><div class="n">05</div><h4>中文拼音搜索</h4><p>输「微信」能搜到，输 weixin 或 wx 也能搜到，全拼和首字母都认。</p></div>
+    <div class="item"><div class="n">06</div><h4>加密备份与迁移</h4><p>导出 .yindun 加密文件，换手机导入即可恢复；也支持与 8 种常见密码管理器的 CSV 互导。</p></div>
+    <div class="item"><div class="n">07</div><h4>自动锁定</h4><p>切到后台立即上锁，切回来必须重新解锁，别人拿走你的手机也看不到内容。</p></div>
+    <div class="item"><div class="n">08</div><h4>输错惩罚</h4><p>连续输错会逐步延长等待时间，累计次数不清零，防止有人拿着手机慢慢试。</p></div>
   </div>
 </section>
 
+<!-- 加密 -->
 <section class="sec" id="crypto">
   <div class="sec-head">
     <span class="chip">加密原理</span>
-    <h2>密码是这样变成乱码的</h2>
-    <p class="sub">没有云、没有服务器参与，全在这台手机上完成。</p>
+    <h2>你的密码是这样变成一堆乱码的</h2>
+    <p class="sub">没有云、没有服务器参与，全部在这台手机上完成。</p>
   </div>
   <div class="steps">
-    <div class="step tint-mint"><span class="k">1 · 解锁凭据</span><h4>只在内存里</h4><p>你输入的密码、数字或图案，不写入任何文件。</p></div>
-    <div class="step tint-peach"><span class="k">2 · PBKDF2</span><h4>25 万次迭代</h4><p>和随机盐一起派生出一把 256 位密钥，暴力穷举很贵。</p></div>
-    <div class="step tint-sky"><span class="k">3 · AES-256-GCM</span><h4>每次换新 IV</h4><p>没有这把密钥，文件只是一串乱码。</p></div>
+    <div class="step tint-mint"><span class="k">1 · 你的解锁凭据</span><h4>只存在内存里</h4><p>自定义密码 / 六位数字 / 图案，只在你输入的那一刻存在内存里。</p></div>
+    <div class="step tint-peach"><span class="k">2 · PBKDF2 派生密钥</span><h4>25 万次迭代</h4><p>和随机盐一起迭代 25 万次，得到一把 256 位密钥。迭代让暴力穷举变得很贵。</p></div>
+    <div class="step tint-sky"><span class="k">3 · AES-256-GCM</span><h4>每次换新 IV</h4><p>用这把密钥加密整份数据，每次保存换一个随机 IV。没有这把密钥，文件只是一串乱码。</p></div>
   </div>
-  <div class="note">忘记解锁凭据 = 永久失去数据：<b>开发者手里没有你的密钥</b>。</div>
+  <div class="note">所以忘记解锁凭据等于永久失去数据：<b>开发者手里没有你的密钥</b>，也没有任何备用通道或远程解密能力。</div>
 </section>
 
 <!-- 下载 -->
@@ -396,96 +410,157 @@ footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;marg
   <div class="sec-head">
     <span class="chip">下载安装</span>
     <h2>选一个能打开的渠道</h2>
-    <p class="sub">两个渠道是同一个安装包，随便选。</p>
+    <p class="sub">三个都是同一个安装包，随便选；哪个都打不开时再来找我。</p>
   </div>
   <div class="dl-grid">
     <a class="dl-card" href="https://www.pgyer.com/yindun-android">
       <span class="t">蒲公英分发</span><span class="d">推荐，页面最快</span><span class="arw">去下载 →</span>
     </a>
+    <a class="dl-card" href="https://www.123pan.com/s/PL0eVv-PS5A">
+      <span class="t">123 云盘</span><span class="d">备用渠道</span><span class="arw">去下载 →</span>
+    </a>
     <a class="dl-card" href="https://github.com/hamiguaemoji/yindun/releases/tag/v1.3.1">
       <span class="t">GitHub</span><span class="d">直接下 apk</span><span class="arw">去下载 →</span>
     </a>
   </div>
-  <div class="dl-meta">V1.3.1（Build 7） · 197 KB · Android 7.0+ · 免费无广告</div>
+  <div class="specs">
+    <div class="spec"><dt>最新版本</dt><dd>V1.3.1（Build 7）</dd></div>
+    <div class="spec"><dt>安装包大小</dt><dd>197 KB</dd></div>
+    <div class="spec"><dt>系统要求</dt><dd>Android 7.0+</dd></div>
+    <div class="spec"><dt>价格</dt><dd>免费 · 无广告</dd></div>
+    <div class="spec"><dt>首次发布</dt><dd>V1.0.0 · 2026.11</dd></div>
+    <div class="spec"><dt>开发者</dt><dd>哈密瓜EMOJI</dd></div>
   </div>
-  </div>
+  <div class="note" style="margin-top:12px">安装时若提示「未知来源应用」，允许即可；装好后应用<b>不需要联网权限</b>。</div>
 </section>
 
+<!-- 手册 -->
 <section class="sec" id="guide">
   <div class="sec-head">
     <span class="chip">使用手册</span>
-    <h2>三步就能用起来</h2>
-    <p class="sub">第一次大概两分钟。</p>
+    <h2>四步就能用起来</h2>
+    <p class="sub">第一次用大概两分钟，之后每天就是解锁、复制、锁上。</p>
   </div>
   <div class="guide">
-    <div class="g-item"><div class="num tint-mint">1</div><div><h4>选解锁方式并建库</h4><p>凭据不会保存在任何地方，忘记只能重置，请记牢。</p></div></div>
-    <div class="g-item"><div class="num tint-peach">2</div><div><h4>录入账号</h4><p>点右下角「＋」填平台、账号、密码；可选备注和 TOTP 密钥。</p></div></div>
-    <div class="g-item"><div class="num tint-sky">3</div><div><h4>导出加密备份</h4><p>设置 → 数据迁移 → 导出，文件另存一份，别只留在同一台手机上。</p></div></div>
+    <div class="g-item"><div class="num tint-mint">1</div><div><h4>选解锁方式并建库</h4><p>自定义密码最稳，六位数字和图案更方便但组合数少。凭据不会保存在任何地方，请一定记牢——忘记只能重置，本机数据会被清空。</p></div></div>
+    <div class="g-item"><div class="num tint-peach">2</div><div><h4>录入账号</h4><p>点右下角「＋」，填平台名、账号、密码；需要的话再加备注和 TOTP 密钥。保存后条目会出现在首页列表里。</p></div></div>
+    <div class="g-item"><div class="num tint-sky">3</div><div><h4>日常使用</h4><p>点条目上的「复制账号」「复制密码」直接拿到；要看明文点「显示密码」。搜索框支持中文和拼音。</p></div></div>
+    <div class="g-item"><div class="num tint-lilac">4</div><div><h4>导出加密备份</h4><p>设置 → 数据迁移 → 导出加密备份。第一栏输当前主密码确认身份，第二栏可选填额外导出密码（留空就用主密码）。这个 .yindun 文件要另存一份，别只放在同一台手机上。</p></div></div>
   </div>
 </section>
 
+<!-- 更新日志 -->
 <section class="sec" id="changelog">
   <div class="sec-head">
     <span class="chip">更新日志</span>
     <h2>每个版本改了什么</h2>
-    <p class="sub">只写实际改动。</p>
+    <p class="sub">只写实际改动，不写「若干优化」。</p>
   </div>
   <div class="log-item">
     <div class="head"><b>V1.3.1</b><time>2026 年 12 月</time></div>
     <ul>
-      <li>弹窗统一成白卡大圆角，欢迎页改浅色</li>
-      <li>桌面图标换新，建库前必须先读完两份协议</li>
-      <li>修正设置页三处文案，导入上限 4 MB → 16 MB</li>
+      <li>全部弹窗换成白卡 + 24dp 大圆角，按钮改用黑色，与首页统一</li>
+      <li>欢迎页从深蓝渐变改为米白浅色</li>
+      <li>桌面图标换回官网同款：深蓝底 + 青色盾牌钥匙孔</li>
+      <li>建库前必须先读完《用户协议》《隐私政策》：滑到底才能勾选同意</li>
+      <li>修正设置页用户协议 / 隐私政策副标题串行</li>
+      <li>导入上限从 4 MB 放宽到 16 MB</li>
       <li>主密码提示补充「建议 12 位以上」</li>
     </ul>
   </div>
   <div class="log-item">
     <div class="head"><b>V1.3.0</b><time>2026 年 12 月</time></div>
     <ul>
-      <li>内核重写，安装包 8.51 MB → 158 KB</li>
-      <li>新增安全体检、长按复制密码、TOTP 实时显示</li>
-      <li>保留 8 种 CSV 导出、8 种第三方导入、拼音搜索</li>
-      <li>权限与加密方式不变：无网络权限、AES-256-GCM</li>
+      <li>内核重写：脱离第三方打包壳，改为纯 Java 原生实现</li>
+      <li>安装包从 8.51 MB 降到 158 KB，装完占用大幅减少</li>
+      <li>界面逐屏还原，操作路径与上一版一致</li>
+      <li>新增「安全体检」：查出重复密码、弱密码、未开二步验证的账号给分数</li>
+      <li>新增列表长按直接复制密码，不用点进详情</li>
+      <li>编辑页实时显示 TOTP 验证码，每 30 秒刷新</li>
+      <li>保留 8 种 CSV 导出、8 种第三方导入、三种解锁方式、中文拼音搜索、自动锁、自定义主题</li>
+      <li>权限与加密方式不变：无网络权限、PBKDF2 25 万次、AES-256-GCM</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.2.0</b><time>2026 年 11 月</time></div>
+    <ul>
+      <li>新增三种解锁方式：自定义密码、六位数字密码、图案连线，支持随时更换</li>
+      <li>新增中文拼音搜索，全拼与首字母简拼都能命中</li>
+      <li>导出加密备份改为「主密码 + 可选额外导出密码」两个输入框</li>
+      <li>修复设置页滑动时误触发项目的问题</li>
+      <li>修复选择文件后应用被自动锁定、流程被打断的问题</li>
+      <li>关于页内嵌可滑动的更新日志</li>
+      <li>意见反馈页改为五个平台入口</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.1.1</b><time>2026 年 11 月</time></div>
+    <ul>
+      <li>安全键盘防夺焦加固</li>
+      <li>更新日志弹窗改为单容器滚动</li>
     </ul>
   </div>
 </section>
 
+<!-- 隐私 -->
 <section class="sec" id="privacy">
   <div class="sec-head">
     <span class="chip">隐私与权限</span>
-    <h2>没有联网权限，就没有偷偷上传</h2>
+    <h2>没有联网权限，就没有「偷偷上传」这回事</h2>
+    <p class="sub">不靠承诺，靠安装包里根本没有这条权限。</p>
   </div>
   <div class="grid g2">
-    <div class="card tint-mint"><h3>不申请网络权限</h3><p>Manifest 里没有 INTERNET，系统层面就发不出去数据。</p></div>
-    <div class="card tint-peach"><h3>只申请三项</h3><p>相机（扫码）、震动、存储写入（导出备份）。不要通讯录、短信、定位。</p></div>
+    <div class="card tint-mint"><span class="ico">🚫</span><h3>不申请网络权限</h3><p>AndroidManifest 里不包含 INTERNET，应用在系统层面无法建立任何网络连接。</p></div>
+    <div class="card tint-peach"><span class="ico">🔓</span><h3>只申请三项权限</h3><p>相机（仅扫码，图像只内存解码）、震动（按键反馈）、存储写入（仅导出备份时用）。不申请通讯录、短信、麦克风、定位。</p></div>
+    <div class="card tint-sky"><span class="ico">🔑</span><h3>没有后门和备用钥匙</h3><p>主密码不存明文，只用来本地派生密钥；开发者不具备远程解密能力。</p></div>
+    <div class="card tint-lilac"><span class="ico">👀</span><h3>本站也不统计</h3><p>这个页面不含任何统计、指纹或广告脚本，不记录访问者信息。</p></div>
   </div>
-  <div class="note" style="margin-top:14px">请定期导出加密备份并单独保管密码。卸载、丢机、恢复出厂都会一并抹掉数据。</div>
+  <div class="note" style="margin-top:14px">请定期导出加密备份并单独保管备份密码。卸载应用、手机丢失或恢复出厂设置会一并抹掉本地数据，没有备份就无法恢复。</div>
 </section>
 
+<!-- FAQ -->
 <section class="sec" id="faq">
   <div class="sec-head">
     <span class="chip">常见问题</span>
-    <h2>最常问的几个</h2>
+    <h2>大家最常问的几个</h2>
   </div>
-  <details><summary>忘记解锁凭据能找回吗？</summary><p>不能。加密在本机完成，开发者没有你的密钥，只能重置（本机数据清空）。</p></details>
-  <details><summary>会不会偷偷上传我的密码？</summary><p>不会，也没这个能力：应用没有联网权限。</p></details>
-  <details><summary>换手机怎么迁移？</summary><p>旧机导出加密备份 → 传到新机 → 导入，输入导出时设的密码。</p></details>
-  <details><summary>为什么不做云同步？</summary><p>云同步意味着密文放在别人服务器上，跟「数据只在你手里」冲突。</p></details>
+  <details><summary>忘记解锁凭据了，能找回吗？</summary><p>不能。加密是在你的设备上完成的，开发者手里没有你的密钥，也没有任何远程解密能力。忘记只能重置保险库，本机数据会被清空，重置前请先确认是否还有导出的加密备份。</p></details>
+  <details><summary>会不会偷偷上传我的密码？</summary><p>不会，也没这个能力：应用没有申请联网权限，安装包里连 INTERNET 声明都没有，系统层面就发不出去数据。</p></details>
+  <details><summary>换手机怎么迁移？</summary><p>旧机导出 .yindun 加密备份，把文件传到新机，在新机用「导入加密备份」选择该文件并输入导出时设的密码。注意：新旧机的凭据可以不一样，备份只认导出时用的那个密码。</p></details>
+  <details><summary>三种解锁方式哪个更安全？</summary><p>自定义密码最安全，长密码的组合数远大于六位数字和图案。六位数字有一百万种组合，图案的连线组合更少，二者胜在快。加了本地 25 万次迭代能提高穷举成本，但物理安全性仍弱于长密码。</p></details>
+  <details><summary>数据存在哪里？会占很多空间吗？</summary><p>存在应用自己的本地存储里，和你输入的内容大小差不多，几百条记录也只有几百 KB。卸载应用会一并删除。</p></details>
+  <details><summary>能导入我以前的密码吗？</summary><p>支持 8 种常见密码管理器的 CSV 导出文件，也支持从「账号本子」的 JSON 备份导入。导入是本地解析，不经任何服务器。</p></details>
+  <details><summary>为什么不做云同步和指纹解锁？</summary><p>云同步意味着密文要放到别人的服务器上，这跟「数据只在你设备里」的定位冲突，所以不做。指纹解锁本身是本地能力，属于后续计划，会做的。</p></details>
 </section>
 
+<!-- 防骗提醒 -->
 <section class="sec" id="scam">
   <div class="sec-head">
     <span class="chip">防骗提醒</span>
-    <h2>三句话，挡掉大多数骗局</h2>
+    <h2>三句话，能挡掉绝大多数骗局</h2>
+    <p class="sub">这部分跟隐盾本身无关，但既然做的是安全工具，该说的话得说清楚。</p>
   </div>
-  <div class="grid g3">
-    <div class="card tint-mint"><h3>不轻信</h3><p>陌生来电、链接、好友谈钱，先核实。</p></div>
-    <div class="card tint-peach"><h3>不转账</h3><p>不汇款、不充值、不垫钱。</p></div>
-    <div class="card tint-sky"><h3>不共享</h3><p>不共享屏幕、不给验证码、不给第三方人脸。</p></div>
+
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card tint-mint"><span class="ico">①</span><h3>不轻信</h3><p>陌生来电、陌生链接、陌生人加你好友谈钱，一律先核实。</p></div>
+    <div class="card tint-peach"><span class="ico">②</span><h3>不转账</h3><p>不汇款、不充值、不垫钱。真有事也不会靠转账解决。</p></div>
+    <div class="card tint-sky"><span class="ico">③</span><h3>不共享</h3><p>不共享屏幕、不给验证码、不给人脸，谁来要都是诈骗。</p></div>
   </div>
+
+  <div class="grid g2">
+    <div class="card tint-lilac"><span class="ico">💔</span><h3>网恋交友 + 带你投资</h3><p>先谈感情，再带你「投资」「博彩」，充进一个假平台。正经人不会让你充值。</p></div>
+    <div class="card tint-butter"><span class="ico">🏦</span><h3>非官方贷款、理财</h3><p>「低息秒批」然后收保证金、解冻费。正规机构放款前不会先收钱。</p></div>
+    <div class="card tint-pink"><span class="ico">👮</span><h3>冒充公检法</h3><p>说你涉嫌洗钱，要你下载「安全 App」、共享屏幕、转「安全账户」。公检法不会用私人号码办案。</p></div>
+    <div class="card tint-mint"><span class="ico">🎯</span><h3>刷单、返利、点赞赚钱</h3><p>小额返现骗信任，大额不返。刷单本身违法，先垫钱的都是诈骗。</p></div>
+  </div>
+
   <div class="note" style="margin-top:14px">
-    五类常见套路：网恋带投资、非官方贷款理财、冒充公检法、刷单返利、索要账号验证码。<br>
-    装包只从官网、商店或作者发布页下载；微信/QQ 提示「陌生人引导下载 App」时，先核实来源。
+    <b>怎么判断一个安装包能不能装：</b>只从官网、官方应用商店或作者公开的发布页下载；装之前看一眼权限，一个密码管理器不需要「读短信」「无障碍」「悬浮窗」；任何人私聊发你的安装包，先问为什么不能从官方渠道拿；说「帮你远程操作、共享屏幕教你装」的，直接拒绝。
+    微信/QQ 提示「陌生人引导下载 App，可能是诈骗」时，先停下来核实来源，别急着装。
+  </div>
+
+  <div class="note" style="margin-top:10px">
+    隐盾不需要联网权限，也不会向你索要密码、验证码或人脸信息。<b>如果有人冒充作者来要这些，那一定不是作者。</b>
   </div>
 </section>
 
@@ -525,7 +600,7 @@ footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;marg
 </main>
 
 <footer>
-  <img class="f-logo" src="img/icon-128.webp" alt="隐盾" width="16" height="16"><b>隐盾</b> · 纯本地加密密码管理器<br>
+  <img class="f-logo" src="img/icon-256.webp" alt="隐盾" width="16" height="16"><b>隐盾</b> · 纯本地加密密码管理器<br>
   Made by 哈密瓜EMOJI · 个人独立开发<br>
   本页面不含统计脚本，不收集访问信息
 </footer>
