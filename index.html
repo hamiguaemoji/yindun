@@ -60,10 +60,9 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
 }
 .nav .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 8px 0 6px;white-space:nowrap}
-.nav .dot{
-  width:22px;height:22px;border-radius:7px;
-  background:linear-gradient(140deg,#2FE0F0,#4F7CFF 60%,#7C5CFF);
-  box-shadow:0 0 14px rgba(47,224,240,.55);
+.nav .logo{
+  width:22px;height:22px;border-radius:7px;object-fit:cover;display:block;
+  box-shadow:0 0 12px rgba(47,224,240,.45);
 }
 .nav .navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav .navlinks::-webkit-scrollbar{display:none}
@@ -232,7 +231,7 @@ footer b{color:var(--ink-2)}
   .g3,.g2,.steps,.feat,.dl-grid,.specs{grid-template-columns:1fr}
   .nav{top:8px;padding:6px 8px;gap:4px}
   .nav .brand{font-size:13.5px;padding:0 4px}
-  .nav .brand .dot{width:19px;height:19px;border-radius:6px}
+  .nav .brand .logo{width:19px;height:19px;border-radius:6px}
   .nav .navlinks{gap:0;padding:0 2px;
     mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 12px),transparent 100%);
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 12px),transparent 100%);}
@@ -261,7 +260,7 @@ footer b{color:var(--ink-2)}
 <body>
 
 <nav class="nav">
-  <a class="brand" href="#top"><span class="dot"></span>隐盾</a>
+  <a class="brand" href="#top"><img class="logo" src="img/icon.png" srcset="img/icon.png 1x, img/icon@2x.png 2x" alt="隐盾图标" width="22" height="22">隐盾</a>
   <div class="navlinks">
     <a href="#why">为什么</a>
     <a href="#feature">功能</a>
