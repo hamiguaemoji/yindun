@@ -6,7 +6,8 @@
 <title>隐盾 · 纯本地密码保险库</title>
 <meta name="description" content="隐盾是一个不用联网的安卓密码管理器。没有网络权限，数据只存在你自己的手机里。">
 <meta name="theme-color" content="#FBFBF8">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon@2x.png">
 <style>
 :root{
   --bg:#070B14;
@@ -255,6 +256,12 @@ footer b{color:var(--ink-2)}
   .stats b{font-size:16px}
 }
 
+
+.hero-logo{
+  display:block;margin:0 auto 20px;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(47,224,240,.20), 0 0 34px rgba(47,224,240,.28), 0 14px 30px rgba(0,0,0,.5);
+}
+footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -275,6 +282,7 @@ footer b{color:var(--ink-2)}
 </nav>
 
 <header class="hero wrap" id="top">
+  <img class="hero-logo" src="img/icon@2x.png" alt="隐盾" width="66" height="66">
   <span class="badge">🔒 不联网 · 不上传 · 197 KB</span>
   <h1>密码存在自己手机上<br><em>谁也拿不走</em></h1>
   <p>隐盾是一个安卓密码管理器。安装包里没有联网权限，密码只存在你这台机器的加密文件里。</p>
@@ -565,7 +573,7 @@ footer b{color:var(--ink-2)}
 </main>
 
 <footer>
-  <b>隐盾</b> · 纯本地加密密码管理器<br>
+  <img class="f-logo" src="img/icon.png" alt="隐盾" width="16" height="16"><b>隐盾</b> · 纯本地加密密码管理器<br>
   Made by 哈密瓜EMOJI · 个人独立开发<br>
   本页面不含统计脚本，不收集访问信息
 </footer>
