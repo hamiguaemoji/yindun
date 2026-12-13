@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YinDun · A Fully Local Password Vault</title>
+<meta name="description" content="YinDun is an Android password manager that never goes online. No network permissions — your data lives only on your own phone.">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/icon-64.png">
+<link rel="apple-touch-icon" href="../img/icon-256.webp">
+<style>
+:root{
+  --bg:#070B14;
+  --bg-2:#0B1220;
+  --card:rgba(255,255,255,.045);
+  --card-2:rgba(255,255,255,.07);
+  --ink:#E8F3F7;
+  --ink-2:#AFC2D2;
+  --ink-3:#68809A;
+  --line:rgba(110,200,225,.16);
+  --line-2:rgba(110,200,225,.3);
+  --acc:#2FE0F0;
+  --acc-2:#7C5CFF;
+  --ok:#3BE8B0;
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:12px;
+  --glow:0 0 0 1px rgba(47,224,240,.18), 0 0 34px rgba(47,224,240,.10);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 520px at 50% -160px, rgba(47,224,240,.13), transparent 70%),
+    radial-gradient(760px 420px at 88% 12%, rgba(124,92,255,.12), transparent 70%),
+    linear-gradient(180deg,#070B14 0%, #080D18 52%, #060A12 100%);
+  color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(110,200,225,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110,200,225,.028) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 12%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 12%, #000 0%, transparent 78%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+/* Floating capsule navigation */
+.nav{
+  position:sticky;top:14px;z-index:40;margin:14px auto 0;max-width:920px;
+  display:flex;align-items:center;gap:6px;padding:7px 9px;
+  background:rgba(10,16,28,.72);backdrop-filter:saturate(160%) blur(18px);
+  -webkit-backdrop-filter:saturate(160%) blur(18px);
+  border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.nav .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 8px 0 6px;white-space:nowrap}
+.nav .logo{
+  width:22px;height:22px;border-radius:7px;object-fit:cover;display:block;
+  box-shadow:0 0 12px rgba(47,224,240,.45);
+}
+.nav .navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav .navlinks::-webkit-scrollbar{display:none}
+.nav .navlinks a{
+  font-size:13.5px;color:var(--ink-2);padding:7px 12px;border-radius:999px;white-space:nowrap;
+  flex:0 0 auto;transition:background .2s,color .2s;
+}
+.nav .navlinks a:hover{background:rgba(47,224,240,.12);color:var(--ink)}
+.nav .dl{
+  font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:999px;
+  color:#04121A;background:linear-gradient(135deg,#2FE0F0,#54A7FF);
+  box-shadow:0 0 18px rgba(47,224,240,.35);white-space:nowrap;
+}
+
+/* Hero */
+.hero{padding:60px 0 24px;text-align:center}
+.hero .badge{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#8FF3FF;
+  background:rgba(47,224,240,.10);border:1px solid rgba(47,224,240,.28);
+  padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  box-shadow:0 0 20px rgba(47,224,240,.12);
+}
+.hero h1{
+  font-size:46px;line-height:1.14;margin:0 0 16px;letter-spacing:-1.2px;font-weight:800;
+  background:linear-gradient(100deg,#FFFFFF 8%,#9FF0FA 46%,#9E8CFF 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 em{font-style:normal;color:var(--ink-3);font-weight:600;-webkit-text-fill-color:var(--ink-3)}
+.hero p{font-size:16.5px;color:var(--ink-2);max-width:580px;margin:0 auto 28px}
+.hero .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:14px 26px;border-radius:999px;transition:transform .16s,box-shadow .16s}
+.btn:active{transform:scale(.97)}
+.btn-dark{color:#04121A;font-weight:600;background:linear-gradient(135deg,#2FE0F0,#5AA9FF);box-shadow:0 0 26px rgba(47,224,240,.38)}
+.btn-light{color:var(--ink);font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(110,200,225,.34)}
+.hero .meta{margin-top:18px;font-size:12.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+
+/* Sections */
+.sec{padding:46px 0 8px;scroll-margin-top:96px;position:relative;z-index:1}
+.sec-head{margin-bottom:22px}
+.chip{
+  display:inline-block;font-size:11.5px;letter-spacing:.14em;color:#8FF3FF;font-family:var(--mono);
+  background:rgba(47,224,240,.08);border:1px solid rgba(47,224,240,.22);
+  padding:5px 12px;border-radius:8px;margin-bottom:12px;text-transform:uppercase;
+}
+.sec h2{font-size:28px;line-height:1.3;margin:0 0 8px;letter-spacing:-.6px;font-weight:800}
+.sec .sub{color:var(--ink-2);font-size:15px;margin:0}
+
+/* Cards */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:border-color .2s, box-shadow .2s, transform .2s;
+}
+.card:hover{border-color:var(--line-2);box-shadow:var(--glow)}
+.tint-mint{background:rgba(47,224,240,.075);border-color:rgba(47,224,240,.22)}
+.tint-peach{background:rgba(255,176,80,.075);border-color:rgba(255,176,80,.22)}
+.tint-pink{background:rgba(255,92,160,.075);border-color:rgba(255,92,160,.22)}
+.tint-lilac{background:rgba(124,92,255,.085);border-color:rgba(124,92,255,.24)}
+.tint-sky{background:rgba(84,167,255,.08);border-color:rgba(84,167,255,.22)}
+.tint-butter{background:rgba(255,210,110,.07);border-color:rgba(255,210,110,.2)}
+.card .ico{font-size:20px;line-height:1;margin-bottom:12px;display:block}
+.card h3{font-size:16px;margin:0 0 6px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+.card p{margin:0;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
+
+/* Device screenshots */
+.shots{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;
+  overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.shots::-webkit-scrollbar{display:none}
+.shot{
+  margin:0;scroll-snap-align:start;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:20px;padding:8px 8px 0;overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(47,224,240,.06);
+}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;background:#0B1220}
+.shot figcaption{font-size:12px;color:var(--ink-3);padding:9px 6px 11px;text-align:center;font-family:var(--mono)}
+@media(min-width:721px){.shots{grid-auto-columns:1fr;overflow:visible}}
+
+/* Numbered feature cards */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feat .item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.feat .item:hover{border-color:var(--line-2);box-shadow:var(--glow)}
+.feat .n{font-size:11.5px;font-weight:700;color:var(--acc);letter-spacing:.16em;font-family:var(--mono)}
+.feat h4{font-size:15px;margin:6px 0 5px;font-weight:700}
+.feat p{margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.6}
+
+/* Encryption in three steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.step{border-radius:var(--r-md);padding:20px;border:1px solid var(--line);background:var(--card)}
+.step .k{font-size:11.5px;font-weight:700;color:var(--acc);margin-bottom:8px;display:block;font-family:var(--mono);letter-spacing:.08em}
+.step h4{margin:0 0 6px;font-size:15px}
+.step p{margin:0;font-size:13.4px;color:var(--ink-2);line-height:1.6}
+.note{
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:16px 18px;font-size:13.4px;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+
+/* Download */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.dl-card{
+  display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r-md);
+  background:var(--card);border:1px solid var(--line);transition:transform .16s,border-color .2s,box-shadow .2s;
+}
+.dl-card:hover{border-color:var(--line-2);box-shadow:var(--glow)}
+.dl-card:active{transform:scale(.98)}
+.dl-card .t{font-size:15px;font-weight:700}
+.dl-card .d{font-size:12.5px;color:var(--ink-3)}
+.dl-card .arw{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--acc);font-family:var(--mono)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px}
+.spec dt{font-size:11.5px;color:var(--ink-3);margin-bottom:3px;letter-spacing:.06em;font-family:var(--mono)}
+.spec dd{margin:0;font-size:14px;font-weight:700}
+
+/* Guide */
+.guide{display:grid;gap:10px}
+.g-item{display:grid;grid-template-columns:34px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.g-item .num{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-size:13px;font-weight:800;font-family:var(--mono);
+  color:var(--acc);background:rgba(47,224,240,.10);border:1px solid rgba(47,224,240,.25);
+}
+.g-item h4{margin:0 0 4px;font-size:15px}
+.g-item p{margin:0;font-size:13.6px;color:var(--ink-2)}
+
+/* Changelog */
+.log-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;margin-bottom:12px}
+.log-item .head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.log-item b{font-size:17px;letter-spacing:-.2px;font-family:var(--mono);color:var(--acc)}
+.log-item time{font-size:12.5px;color:var(--ink-3);font-family:var(--mono)}
+.log-item ul{margin:0;padding-left:18px}
+.log-item li{font-size:13.7px;color:var(--ink-2);margin-bottom:5px}
+.log-item li::marker{color:rgba(47,224,240,.5)}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin-bottom:9px}
+details summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--acc);font-weight:400}
+details[open] summary::after{content:"－"}
+details p{margin:10px 0 0;font-size:13.7px;color:var(--ink-2)}
+
+/* Contact */
+.links{display:flex;flex-wrap:wrap;gap:9px}
+.links a{
+  font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);
+}
+.links a:hover{border-color:var(--line-2);box-shadow:var(--glow)}
+footer{padding:48px 0 44px;text-align:center;color:var(--ink-3);font-size:12.8px;line-height:1.9;position:relative;z-index:1}
+footer b{color:var(--ink-2)}
+
+@media (max-width:720px){
+  .hero{padding:38px 0 14px}
+  .hero h1{font-size:33px}
+  .hero p{font-size:15px}
+  .sec{padding:34px 0 6px}
+  .sec h2{font-size:22px}
+  .g3,.g2,.steps,.feat,.dl-grid,.specs{grid-template-columns:1fr}
+  .nav{top:8px;padding:6px 8px;gap:4px}
+  .nav .brand{font-size:13.5px;padding:0 4px}
+  .nav .brand .logo{width:19px;height:19px;border-radius:6px}
+  .nav .navlinks{gap:0;padding:0 2px;
+    mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 12px),transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 12px),transparent 100%);}
+  .nav .navlinks a{font-size:13px;padding:7px 10px}
+  .nav .dl{padding:8px 14px;font-size:13px}
+  .shots{grid-auto-columns:74%}
+  .card{padding:19px}
+}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;
+  margin:30px auto 6px;padding:16px 10px;
+  border:1px solid var(--line);border-radius:var(--r-md);
+  background:linear-gradient(180deg,rgba(47,224,240,.06),rgba(255,255,255,.02));
+}
+.stats > div{text-align:center}
+.stats b{display:block;font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);letter-spacing:.02em}
+.stats span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px;letter-spacing:.06em}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr);gap:14px 8px}
+  .stats b{font-size:16px}
+}
+
+
+.hero-logo{
+  display:block;margin:0 auto 20px;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(47,224,240,.20), 0 0 34px rgba(47,224,240,.28), 0 14px 30px rgba(0,0,0,.5);
+}
+footer .f-logo{width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+
+.reward{display:flex;gap:20px;align-items:center}
+.reward img{border-radius:14px;background:#fff;padding:6px;flex:0 0 auto}
+.reward h3{margin:0 0 6px;font-size:16px}
+.reward p{margin:0 0 8px;font-size:13.6px;color:var(--ink-2);line-height:1.6}
+.reward p.reward-tip{color:var(--ink-3);font-size:12.8px}
+@media (max-width:720px){
+  .reward{flex-direction:column;align-items:flex-start;gap:14px}
+  .reward img{width:150px;height:150px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top"><img class="logo" src="../img/icon-128.webp" srcset="img/icon-128.webp 1x, img/icon-256.webp 2x" alt="YinDun icon" width="22" height="22">YinDun</a>
+  <div class="navlinks">
+    <a href="#why">Why</a>
+    <a href="#feature">Features</a>
+    <a href="#crypto">Encryption</a>
+    <a href="#guide">Guide</a>
+    <a href="#changelog">Changelog</a>
+    <a href="#faq">FAQ</a>
+    <a href="#scam">Anti-Scam</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="dl" href="../">中文</a>
+  <a class="dl" href="#download">Download</a>
+</nav>
+
+<header class="hero wrap" id="top">
+  <img class="hero-logo" src="../img/icon-256.webp" alt="YinDun" width="66" height="66">
+  <span class="badge">🔒 No internet · No uploads · 197 KB</span>
+  <h1>Your passwords stay on your own phone<br><em>and no one can take them</em></h1>
+  <p>YinDun is an Android password manager. The installer carries no network permission, and passwords live only in an encrypted file on your device.</p>
+  <div class="actions">
+    <a class="btn btn-dark" href="#download">Download Free</a>
+    <a class="btn btn-light" href="#feature">See the Features</a>
+  </div>
+  <div class="meta">V1.3.1 · Android 7.0+ · No ads, no in-app purchases</div>
+
+  <div class="stats">
+    <div><b>0</b><span>Network permissions</span></div>
+    <div><b>197</b><span>KB installer</span></div>
+    <div><b>250k</b><span>PBKDF2 iterations</span></div>
+    <div><b>AES-256</b><span>GCM encryption</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- Why -->
+<section class="sec" id="why">
+  <div class="sec-head">
+    <span class="chip">Why you need it</span>
+    <h2>Passwords kept in your head get forgotten; kept elsewhere, they leak</h2>
+    <p class="sub">Most account takeovers don't come from a hacker targeting you personally — they come from reused passwords, casual screenshots, and passwords stored in chats and notes.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card tint-mint">
+      <span class="ico">🔁</span>
+      <h3>One password for everything</h3>
+      <p>If one platform leaks, credential-stuffing scripts will try that same string against every account you have. Storing passwords separately, each one different, is the first line of defense.</p>
+    </div>
+    <div class="card tint-peach">
+      <span class="ico">📷</span>
+      <h3>Screenshots and notes</h3>
+      <p>Your gallery and notes aren't encrypted, they sync, and anyone swiping through can see them — especially awkward when you lend out your phone.</p>
+    </div>
+    <div class="card tint-sky">
+      <span class="ico">☁️</span>
+      <h3>The risk of cloud vaults</h3>
+      <p>Cloud sync means your ciphertext sits on someone else's servers. When a "server breach" happens, all you can do is hope your master password holds up.</p>
+    </div>
+    <div class="card tint-lilac">
+      <span class="ico">🧠</span>
+      <h3>If you can't remember it, it ends up simple</h3>
+      <p>The easier a password is to remember, the easier it is to guess. Having somewhere to remember for you is what gives you the confidence to use long passwords.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px">YinDun's approach is simple: put your passwords into a locally encrypted file that only you can open and that never leaves this phone.</div>
+</section>
+
+<!-- Interface preview -->
+<section class="sec" id="look">
+  <div class="sec-head">
+    <span class="chip">Interface preview</span>
+    <h2>Open to see, tap to copy</h2>
+    <p class="sub">The list is ordered by when entries were added, with search support; passwords are masked by default, with one button to reveal and one to copy.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="../img/editor.webp" alt="Entry details: account and password masked" loading="lazy" decoding="async">
+      <figcaption>Details · Password masked, tap to copy</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../img/list.webp" alt="My vault list" loading="lazy" decoding="async">
+      <figcaption>List · Search and new entries right on the home screen</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../img/unlock.webp" alt="Unlocking the vault" loading="lazy" decoding="async">
+      <figcaption>Unlock · Password / PIN / pattern</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../img/settings.webp" alt="Settings page" loading="lazy" decoding="async">
+      <figcaption>Settings · Migration, appearance and backup</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="sec" id="feature">
+  <div class="sec-head">
+    <span class="chip">Feature overview</span>
+    <h2>Everything you need, nothing you don't</h2>
+    <p class="sub">No feature pile-ups — just the few things a password manager is actually used for.</p>
+  </div>
+  <div class="feat">
+    <div class="item"><div class="n">01</div><h4>Three unlock methods</h4><p>A custom password, a six-digit PIN, or a pattern. Pick one when you create the vault and switch anytime in Settings — switching only rotates the key, not a single record changes.</p></div>
+    <div class="item"><div class="n">02</div><h4>Local encrypted storage</h4><p>PBKDF2 with 250,000 iterations derives the key, AES-256-GCM encrypts the data, every save uses a fresh random IV, and the master password itself is never stored.</p></div>
+    <div class="item"><div class="n">03</div><h4>Password generator</h4><p>Random generation by length and character type; if one doesn't feel strong enough, just roll another — no need to think one up yourself.</p></div>
+    <div class="item"><div class="n">04</div><h4>TOTP 2FA</h4><p>Once the secret is stored, one-time codes show right on the entry; you can also add them by scanning a QR code with the camera (images are decoded in memory only, never written to disk).</p></div>
+    <div class="item"><div class="n">05</div><h4>Chinese pinyin search</h4><p>Typing "WeChat" finds the entry, and so does typing weixin or wx — both full pinyin and initials work.</p></div>
+    <div class="item"><div class="n">06</div><h4>Encrypted backup and migration</h4><p>Export an encrypted .yindun file and import it on a new phone to restore everything; CSV import/export with 8 common password managers is also supported.</p></div>
+    <div class="item"><div class="n">07</div><h4>Auto-lock</h4><p>Leaves the app and it locks instantly; coming back requires unlocking again. Anyone who takes your phone sees nothing.</p></div>
+    <div class="item"><div class="n">08</div><h4>Wrong-entry penalty</h4><p>Repeated wrong entries progressively lengthen the wait, and the cumulative count never resets — so no one can quietly keep trying on your phone.</p></div>
+  </div>
+</section>
+
+<!-- Encryption -->
+<section class="sec" id="crypto">
+  <div class="sec-head">
+    <span class="chip">How the encryption works</span>
+    <h2>How your passwords turn into unreadable gibberish</h2>
+    <p class="sub">No cloud, no servers involved — everything happens on this phone.</p>
+  </div>
+  <div class="steps">
+    <div class="step tint-mint"><span class="k">1 · Your unlock credentials</span><h4>Exist only in memory</h4><p>Custom password / six-digit PIN / pattern — they exist in memory only for the moment you type them.</p></div>
+    <div class="step tint-peach"><span class="k">2 · PBKDF2 key derivation</span><h4>250,000 iterations</h4><p>The credentials are iterated 250,000 times together with a random salt to produce a 256-bit key. Iteration makes brute force expensive.</p></div>
+    <div class="step tint-sky"><span class="k">3 · AES-256-GCM</span><h4>A fresh IV every time</h4><p>This key encrypts the whole dataset, with a new random IV on every save. Without it, the file is just a string of gibberish.</p></div>
+  </div>
+  <div class="note">So forgetting your unlock credentials means losing your data forever: <b>the developer holds no key of yours</b>, and there is no fallback channel or remote decryption capability.</div>
+</section>
+
+<!-- Download -->
+<section class="sec" id="download">
+  <div class="sec-head">
+    <span class="chip">Download and install</span>
+    <h2>Pick whichever channel works for you</h2>
+    <p class="sub">All three carry the same installer, so pick any one; if none opens, come find me.</p>
+  </div>
+  <div class="dl-grid">
+    <a class="dl-card" href="https://www.pgyer.com/yindun-android">
+      <span class="t">pgyer distribution</span><span class="d">Recommended, fastest page</span><span class="arw">Go download →</span>
+    </a>
+    <a class="dl-card" href="https://www.123pan.com/s/PL0eVv-PS5A">
+      <span class="t">123 Cloud Drive</span><span class="d">Backup channel</span><span class="arw">Go download →</span>
+    </a>
+    <a class="dl-card" href="https://github.com/hamiguaemoji/yindun/releases/tag/v1.3.1">
+      <span class="t">GitHub</span><span class="d">Download the apk directly</span><span class="arw">Go download →</span>
+    </a>
+  </div>
+  <div class="specs">
+    <div class="spec"><dt>Latest version</dt><dd>V1.3.1 (Build 7)</dd></div>
+    <div class="spec"><dt>Installer size</dt><dd>197 KB</dd></div>
+    <div class="spec"><dt>System requirement</dt><dd>Android 7.0+</dd></div>
+    <div class="spec"><dt>Price</dt><dd>Free · No ads</dd></div>
+    <div class="spec"><dt>First release</dt><dd>V1.0.0 · 2026.11</dd></div>
+    <div class="spec"><dt>Developer</dt><dd>哈密瓜EMOJI</dd></div>
+  </div>
+  <div class="note" style="margin-top:12px">If your system warns about「unknown-source apps」during installation, just allow it; once installed, the app<b>needs no network permission</b>.</div>
+</section>
+
+<!-- Guide -->
+<section class="sec" id="guide">
+  <div class="sec-head">
+    <span class="chip">User guide</span>
+    <h2>Up and running in four steps</h2>
+    <p class="sub">First setup takes about two minutes; after that, a day is just unlock, copy, lock.</p>
+  </div>
+  <div class="guide">
+    <div class="g-item"><div class="num tint-mint">1</div><div><h4>Choose an unlock method and create the vault</h4><p>A custom password is the most robust; a six-digit PIN and a pattern are more convenient but have fewer combinations. Credentials are never stored anywhere, so commit yours to memory — forgetting means a reset, and all data on the device will be wiped.</p></div></div>
+    <div class="g-item"><div class="num tint-peach">2</div><div><h4>Add your accounts</h4><p>Tap the「＋」in the bottom-right corner, fill in the platform name, account, and password; add notes and a TOTP secret if needed. Saved entries appear in the home-screen list.</p></div></div>
+    <div class="g-item"><div class="num tint-sky">3</div><div><h4>Daily use</h4><p>Tap「Copy account」or「Copy password」on an entry to grab them instantly; tap「Show password」to see the plaintext. The search box understands both Chinese and pinyin.</p></div></div>
+    <div class="g-item"><div class="num tint-lilac">4</div><div><h4>Export an encrypted backup</h4><p>Settings → Data migration → Export encrypted backup. Enter your current master password in the first field to confirm your identity; the second field is an optional extra export password (leave it empty to reuse the master password). Keep a copy of that .yindun file somewhere else — don't leave it only on this phone.</p></div></div>
+  </div>
+</section>
+
+<!-- Changelog -->
+<section class="sec" id="changelog">
+  <div class="sec-head">
+    <span class="chip">Changelog</span>
+    <h2>What changed in each version</h2>
+    <p class="sub">Only actual changes get listed — no vague "various improvements".</p>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.3.1</b><time>December 2026</time></div>
+    <ul>
+      <li>All dialogs switched to white cards with 24dp large rounded corners, buttons now black, consistent with the home screen</li>
+      <li>Welcome page changed from a dark blue gradient to an off-white light theme</li>
+      <li>Launcher icon switched back to the website's version: dark blue background with a cyan shield keyhole</li>
+      <li>The User Agreement and Privacy Policy must be read before creating a vault: you can only check the consent box after scrolling to the bottom</li>
+      <li>Fixed the User Agreement / Privacy Policy subtitles swapping places on the settings page</li>
+      <li>Import size limit relaxed from 4 MB to 16 MB</li>
+      <li>Master password hint now adds "12 characters or more recommended"</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.3.0</b><time>December 2026</time></div>
+    <ul>
+      <li>Core rewritten: dropped the third-party packaging shell in favor of a pure native Java implementation</li>
+      <li>Installer shrank from 8.51 MB to 158 KB, with a big drop in installed footprint</li>
+      <li>UI rebuilt screen by screen; interaction paths match the previous version</li>
+      <li>New "Security checkup": scans for duplicate passwords, weak passwords, and accounts without 2FA enabled, and gives a score</li>
+      <li>New long-press on list items to copy the password directly, without opening the details page</li>
+      <li>Edit page shows the TOTP code live, refreshed every 30 seconds</li>
+      <li>Kept: 8 CSV export formats, 8 third-party import formats, three unlock methods, Chinese pinyin search, auto-lock, custom themes</li>
+      <li>Permissions and encryption unchanged: no network permission, PBKDF2 250k iterations, AES-256-GCM</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.2.0</b><time>November 2026</time></div>
+    <ul>
+      <li>Added three unlock methods: custom password, six-digit PIN, and pattern, all switchable anytime</li>
+      <li>Added Chinese pinyin search; both full pinyin and initial-based abbreviations match</li>
+      <li>Encrypted backup export now uses two fields: "master password + optional extra export password"</li>
+      <li>Fixed the settings page triggering items accidentally while scrolling</li>
+      <li>Fixed the app auto-locking after a file was picked, interrupting the flow</li>
+      <li>About page now embeds a scrollable changelog</li>
+      <li>Feedback page changed to five platform entry points</li>
+    </ul>
+  </div>
+  <div class="log-item">
+    <div class="head"><b>V1.1.1</b><time>November 2026</time></div>
+    <ul>
+      <li>Hardened the secure keyboard against focus-stealing attacks</li>
+      <li>Changelog dialog switched to a single scrolling container</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="sec" id="privacy">
+  <div class="sec-head">
+    <span class="chip">Privacy and permissions</span>
+    <h2>Without the network permission, "secret uploads" simply can't happen</h2>
+    <p class="sub">Not a promise — the permission simply isn't in the installer.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card tint-mint"><span class="ico">🚫</span><h3>No network permission requested</h3><p>AndroidManifest contains no INTERNET permission; at the system level the app cannot establish any network connection.</p></div>
+    <div class="card tint-peach"><span class="ico">🔓</span><h3>Only three permissions requested</h3><p>Camera (QR scanning only, images decoded in memory), vibration (key feedback), and storage write (used only when exporting backups). No contacts, SMS, microphone, or location.</p></div>
+    <div class="card tint-sky"><span class="ico">🔑</span><h3>No back doors or spare keys</h3><p>The master password is never stored in plaintext; it only derives the key locally. The developer has no remote decryption capability.</p></div>
+    <div class="card tint-lilac"><span class="ico">👀</span><h3>This site doesn't track either</h3><p>This page contains no analytics, fingerprinting, or ad scripts, and records nothing about its visitors.</p></div>
+  </div>
+  <div class="note" style="margin-top:14px">Export encrypted backups regularly and keep the backup password separate. Uninstalling the app, losing your phone, or a factory reset will wipe the local data along with it — without a backup, it cannot be recovered.</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="sec-head">
+    <span class="chip">FAQ</span>
+    <h2>The questions people ask most</h2>
+  </div>
+  <details><summary>I forgot my unlock credentials — can I get them back?</summary><p>No. Encryption happens on your device; the developer holds no key of yours and has no remote decryption capability. Forgetting means resetting the vault, and all data on the device will be wiped. Before resetting, check whether you still have an exported encrypted backup.</p></details>
+  <details><summary>Could my passwords be secretly uploaded?</summary><p>No — and it isn't even possible: the app never requests the network permission, the installer doesn't even declare INTERNET, so at the system level no data can be sent out.</p></details>
+  <details><summary>How do I migrate to a new phone?</summary><p>Export an encrypted .yindun backup on the old phone, transfer the file to the new one, then use "Import encrypted backup" there to pick the file and enter the password you set at export time. Note: the credentials on the old and new phones can differ — the backup only accepts the password used when it was exported.</p></details>
+  <details><summary>Which of the three unlock methods is safest?</summary><p>A custom password is safest: long passwords have vastly more combinations than a six-digit PIN or a pattern. A six-digit PIN has one million combinations and a pattern even fewer; both win on speed. Local 250k iterations raise the cost of brute force, but they remain physically weaker than a long password.</p></details>
+  <details><summary>Where is my data stored? Will it take up much space?</summary><p>It lives in the app's own local storage, roughly the size of what you type in — even a few hundred entries are only a few hundred KB. Uninstalling the app deletes it all.</p></details>
+  <details><summary>Can I import my old passwords?</summary><p>CSV exports from 8 common password managers are supported, as well as JSON backups from「账号本子」. Importing is parsed locally and never touches a server.</p></details>
+  <details><summary>Why no cloud sync or fingerprint unlock?</summary><p>Cloud sync would mean putting ciphertext on someone else's servers, which conflicts with the "data stays on your device" positioning, so it's not built. Fingerprint unlock is a local capability and is on the roadmap — it's coming.</p></details>
+</section>
+
+<!-- Anti-scam notice -->
+<section class="sec" id="scam">
+  <div class="sec-head">
+    <span class="chip">Anti-scam notice</span>
+    <h2>Three sentences that stop most scams</h2>
+    <p class="sub">This part isn't about YinDun itself, but when you build a security tool, some things need to be said clearly.</p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card tint-mint"><span class="ico">①</span><h3>Don't trust blindly</h3><p>Unknown calls, unknown links, or a stranger adding you to talk about money — verify first, every time.</p></div>
+    <div class="card tint-peach"><span class="ico">②</span><h3>Don't transfer money</h3><p>No remittances, no top-ups, no advancing funds. Real matters are never settled by transfer.</p></div>
+    <div class="card tint-sky"><span class="ico">③</span><h3>Don't share</h3><p>No screen sharing, no verification codes, no face scans — whoever asks, it's a scam.</p></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card tint-lilac"><span class="ico">💔</span><h3>Romance scams + guided investing</h3><p>First the romance, then they lead you into "investing" or "gambling", with your money topping up a fake platform. Legitimate people never ask you to deposit.</p></div>
+    <div class="card tint-butter"><span class="ico">🏦</span><h3>Unofficial loans and investments</h3><p>"Low interest, instant approval" — followed by deposits, "unfreezing fees". Legitimate institutions never collect money before disbursing a loan.</p></div>
+    <div class="card tint-pink"><span class="ico">👮</span><h3>Impersonating law enforcement</h3><p>They claim you're involved in money laundering and demand you download a "safety app", share your screen, or transfer to a "safe account". Real law enforcement never works from private numbers.</p></div>
+    <div class="card tint-mint"><span class="ico">🎯</span><h3>Order-brushing, rebates, paid likes</h3><p>Small cashbacks buy your trust; big ones never pay out. Order-brushing is itself illegal, and anyone asking you to advance money is a scammer.</p></div>
+  </div>
+
+  <div class="note" style="margin-top:14px">
+    <b>How to tell whether an installer is safe to install:</b> download only from the official website, official app stores, or the author's public release page; check the permissions before installing — a password manager doesn't need "read SMS", "accessibility", or "overlay"; if anyone sends you an installer in a private chat, ask why it can't be fetched from an official channel; anyone offering to "operate remotely and share a screen to help you install" should be refused outright.
+    When WeChat/QQ warns that "a stranger is guiding you to download an app, possibly a scam", stop and verify the source before installing anything.
+  </div>
+
+  <div class="note" style="margin-top:10px">
+    YinDun needs no network permission and will never ask you for passwords, verification codes, or face data. <b>If someone claims to be the author and asks for these, it is definitely not the author.</b>
+  </div>
+</section>
+
+<!-- Reward -->
+<section class="sec" id="reward">
+  <div class="sec-head">
+    <span class="chip">Tip jar</span>
+    <h2>If it works well for you, buy me a bottle of water</h2>
+    <p class="sub">YinDun stays free, ad-free, and without in-app purchases. Tipping is entirely voluntary — every feature works without it.</p>
+  </div>
+  <div class="card reward">
+    <img src="../img/reward.webp" alt="哈密瓜EMOJI's tip QR code" width="168" height="168" loading="lazy" decoding="async">
+    <div>
+      <h3>哈密瓜EMOJI's tip QR code</h3>
+      <p>Scan with WeChat, any amount welcome.<br>The money mostly goes toward server costs and running models — nothing else.</p>
+      <p class="reward-tip">One more thing: I will never ask you for money or passwords for any reason; anyone who does is fake.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="sec" id="contact">
+  <div class="sec-head">
+    <span class="chip">Contact us</span>
+    <h2>Just reach out with any question</h2>
+    <p class="sub">Feature suggestions, usage questions, and vulnerability reports are all welcome — everything gets a reply.</p>
+  </div>
+  <div class="links">
+    <a href="https://www.coolapk.com/u/45429121">Coolapk</a>
+    <a href="https://space.bilibili.com/3546728095549537">Bilibili</a>
+    <a href="https://v.douyin.com/ZWMFY024Tio/">Douyin</a>
+    <a href="https://v.kuaishou.com/JLa63kPN">Kuaishou</a>
+    <a href="https://github.com/hamiguaemoji">GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img class="f-logo" src="../img/icon-256.webp" alt="YinDun" width="16" height="16"><b>YinDun</b> · A fully local encrypted password manager<br>
+  Made by 哈密瓜EMOJI · Independent developer<br>
+  This page contains no analytics scripts and collects no visitor information
+</footer>
+
+</body>
+</html>
