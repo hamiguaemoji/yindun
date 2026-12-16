@@ -63,7 +63,7 @@ Android 端**纯 Java 原生**密码管理器，无第三方库，**安装包里
 ## 反馈
 
 - 酷安：https://www.coolapk.com/u/45429121
-- B 站：https://space.bilibili.com/3542928095549537
+- B 站：https://space.bilibili.com/3546728095549537
 - GitHub Issues：https://github.com/hamiguaemoji/yindun/issues
 
 使用问题、功能建议、安全漏洞都欢迎反馈。
