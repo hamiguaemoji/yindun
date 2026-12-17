@@ -1,12 +1,16 @@
 # 隐盾 · 纯本地加密密码管理器
 
-> 随身密码保险库。不联网、不上传，数据只留在你自己的设备里。
+[![No Internet permission](https://img.shields.io/badge/无网络权限-0%20INTERNET-1D873B)](https://github.com/hamiguaemoji/yindun)
+[![Pure Java](https://img.shields.io/badge/纯Java_原生-无第三方库-566B94)](https://github.com/hamiguaemoji/yindun)
+[![Offline](https://img.shields.io/badge/离线使用-本地加密-green)](https://github.com/hamiguaemoji/yindun)
 
-Android 端**纯 Java 原生**密码管理器，无第三方库，**安装包里没有 INTERNET 权限**——不是承诺不联网，是系统层面发不出去数据。
+> 随身密码保险库。不联网、不上传，数据只留在你自己的设备里。别人为自动填充付订阅费，你的密码本来就不该经过任何人的服务器。
+
+Android 端**纯 Java 原生**密码管理器（内置本地扫码模块），，**安装包里没有 INTERNET 权限**——不是承诺不联网，是系统层面发不出去数据。
 
 - 官网：https://www.yindun.de5.net
 - 下载：https://www.pgyer.com/yindun-android
-- 当前版本：V1.5.0（Build 9，约 270 KB，Android 7.0+）
+- 当前版本：V1.5.1（Build 10，约 460 KB，Android 7.0+）
 
 ---
 
@@ -19,7 +23,9 @@ Android 端**纯 Java 原生**密码管理器，无第三方库，**安装包里
 | 账号管理 | 列表呈现全部条目，支持置顶，字段按需展示，敏感信息默认隐藏 |
 | 中文拼音搜索 | 内置两万条拼音表，全拼与首字母简拼双向匹配，输入 `微信`、`weixin`、`wx` 均可命中 |
 | 密码生成器 | 按长度与字符类型本地随机生成，全程在内存中完成，不落盘不留痕 |
-| TOTP 两步验证 | 解析 otpauth 密钥本地算码，30 秒自动刷新并显示剩余秒数，密钥不出设备 |
+| TOTP 两步验证 | 解析 otpauth 密钥本地算码，30 秒倒计时环显示剩余时间，支持扫二维码识别密钥，密钥不出设备 |
+| 密码体检 | 保存时实时评估密码强度，内置常见弱密码库命中即提醒更换 |
+| 备份提醒 | 超过 30 天没有导出备份，列表页会提醒 |
 | 回收站与密码历史 | 删除条目保留 30 天可恢复；账号详情可查看密码修改历史，误改可回退 |
 | 加密备份 | 导出 `.yindun` 私有格式，备份密码独立于主密码，恢复时逐项校验完整性 |
 | 第三方迁移 | 支持 8 种格式导入（6 类 CSV + 账号本子 JSON），单文件上限 16 MB，只取有价值字段 |
