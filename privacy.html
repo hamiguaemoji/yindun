@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隐私政策 · 隐盾</title>
+<meta name="description" content="隐盾隐私政策：无网络权限，数据只在本地，权限逐条说明。">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<style>
+:root{
+  --bg:#070B14;--card:rgba(255,255,255,.045);--card-2:rgba(255,255,255,.07);
+  --ink:#E8F3F7;--ink-2:#AFC2D2;--ink-3:#68809A;
+  --line:rgba(110,200,225,.16);--line-2:rgba(110,200,225,.3);
+  --acc:#2FE0F0;--acc-2:#7C5CFF;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:
+    radial-gradient(1100px 520px at 50% -160px, rgba(47,224,240,.13), transparent 70%),
+    radial-gradient(760px 420px at 88% 12%, rgba(124,92,255,.12), transparent 70%),
+    linear-gradient(180deg,#070B14 0%, #080D18 52%, #060A12 100%);
+  color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.modal{
+  width:100%;max-width:720px;max-height:86vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(13,20,34,.92),rgba(9,14,26,.94));
+  border:1px solid var(--line-2);border-radius:22px;
+  box-shadow:0 0 0 1px rgba(47,224,240,.14), 0 0 44px rgba(47,224,240,.10), 0 24px 70px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.m-head{padding:26px 30px 18px;border-bottom:1px solid var(--line);flex:none}
+.m-head .chip{
+  display:inline-block;font-size:11.5px;letter-spacing:.14em;color:var(--acc);
+  border:1px solid var(--line-2);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+  font-family:var(--mono);
+}
+.m-head h1{margin:0;font-size:22px;letter-spacing:.02em}
+.m-head .sub{margin:6px 0 0;color:var(--ink-3);font-size:12.8px;font-family:var(--mono)}
+.m-body{padding:20px 30px 26px;overflow-y:auto;scrollbar-width:thin}
+.m-body h2{font-size:15.5px;margin:22px 0 8px;color:var(--acc)}
+.m-body h2:first-child{margin-top:0}
+.m-body p{margin:6px 0;color:var(--ink-2)}
+.m-body ul{margin:6px 0;padding-left:20px;color:var(--ink-2)}
+.m-body li{margin:4px 0}
+.m-body .perm{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}
+.m-body .perm b{color:var(--ink);font-family:var(--mono);font-size:13.2px}
+.m-body .perm p{margin:3px 0 0;font-size:13.6px}
+.m-body code{font-family:var(--mono);font-size:12.8px;color:var(--acc);background:rgba(47,224,240,.08);padding:1px 6px;border-radius:6px}
+.m-foot{flex:none;padding:14px 30px 20px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--ink-3);font-size:12.5px}
+.m-foot a{color:var(--acc);text-decoration:none}
+.btn{
+  display:inline-block;color:#04121A;background:linear-gradient(135deg,var(--acc),#39B8FF);
+  border-radius:999px;padding:8px 22px;font-weight:600;font-size:13.5px;text-decoration:none;
+  box-shadow:0 0 18px rgba(47,224,240,.35);
+}
+@media (max-width:520px){.m-head,.m-body,.m-foot{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<div class="modal">
+  <div class="m-head">
+    <span class="chip">PRIVACY POLICY</span>
+    <h1>隐盾 · 隐私政策</h1>
+    <p class="sub">生效日期：2026-12-17 · 适用于 V1.5.1 及之后版本</p>
+  </div>
+  <div class="m-body">
+    <h2>一句话版本</h2>
+    <p>隐盾<strong>不申请网络权限</strong>，系统层面无法联网，你的数据只存在你自己的手机里。我们不存在服务器，因此不可能收集、上传或泄露任何信息。</p>
+
+    <h2>1. 我们收集什么</h2>
+    <p>什么都不收集。应用没有 INTERNET 权限，安装包里连这条声明都没有；开发者没有服务器、没有后台、没有统计 SDK、没有广告 SDK。</p>
+
+    <h2>2. 数据存在哪里</h2>
+    <ul>
+      <li>所有账号、密码、备注、动态口令密钥：<strong>仅保存在本机应用私有目录</strong>，使用 PBKDF2（25 万次迭代）+ AES-256 加密。</li>
+      <li>卸载应用或恢复出厂设置会一并删除本地数据，开发者无法恢复。</li>
+    </ul>
+
+    <h2>3. 权限逐条说明</h2>
+    <div class="perm"><b>android.permission.CAMERA</b><p>用于扫描二维码，识别动态口令（TOTP）密钥。相机画面仅在内存中解码，不拍摄、不保存、不上传任何图像。入口：编辑账号 → 扫码。</p></div>
+    <div class="perm"><b>android.permission.USE_BIOMETRIC / USE_FINGERPRINT</b><p>用于指纹快速解锁保险库。指纹信息由系统指纹硬件处理，应用无法读取指纹本身。入口：解锁界面。</p></div>
+    <div class="perm"><b>android.permission.VIBRATE</b><p>复制成功、保存成功等操作的震动反馈。不涉及任何数据。</p></div>
+    <div class="perm"><b>android.permission.WRITE_EXTERNAL_STORAGE</b><p>仅在 Android 9 及以下旧设备上兼容备份文件导出；实际导出通过系统文件选择器完成，由你亲自选择保存位置，应用不扫描、不读取你的其他文件。</p></div>
+    <p>除此之外，应用不申请通讯录、短信、麦克风、定位、通话记录等任何其他权限。</p>
+
+    <h2>4. 备份与导出</h2>
+    <p>加密备份文件 <code>.yindun</code> 由你通过系统文件选择器手动导出，保存位置由你决定。备份使用你单独设置的密码加密，开发者无法解密。导入同理，全程本地完成。</p>
+
+    <h2>5. 第三方与未成年人</h2>
+    <p>应用不含任何第三方 SDK、广告、跟踪器。本官网页面也不含统计脚本，不记录访问者信息。任何年龄段的用户均可安全使用。</p>
+
+    <h2>6. 政策更新</h2>
+    <p>若未来版本有实质变化，会在应用内更新说明与本页面同步标注生效日期。</p>
+
+    <h2>7. 联系方式</h2>
+    <p>开发者：哈密瓜EMOJI（个人独立开发）<br>邮箱：见官网「关于我」页面 · GitHub：github.com/hamiguaemoji</p>
+  </div>
+  <div class="m-foot">
+    <span>隐盾 · 纯本地加密密码管理器</span>
+    <a class="btn" href="/">返回官网</a>
+  </div>
+</div>
+</body>
+</html>
